@@ -1,4 +1,4 @@
-# OS — AI Chief of Staff & Personal Operating System
+# OS
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
