@@ -180,6 +180,17 @@ Slugs below are typical — always confirm with `composio actions --app <name>` 
 * Safe reads (fetch/list/search/get/query): do freely.
 * Consequential writes — Slack/X posts, invoice create/send, Supabase writes, calendar creates, emails: require explicit confirmation unless AUTOMATED pre-authorization covers them.
 
+## Daily pull budget — once per service per day
+
+External services rate-limit. OS pulls each toolkit **at most once per calendar day**, caches the result in the vault, and reasons from cache for the rest of the day.
+
+* **Pull once**: first need of the day triggers one live fetch per toolkit (narrow queries, small limits — e.g. 10 messages, 7-day calendar window).
+* **Cache immediately**: save to `OS/Cache/YYYY-MM-DD-<toolkit>.md` with fetch timestamp, account ID, and the distilled facts (summaries + IDs, never raw dumps). Every later brief/report/scan reads the cache file.
+* **Check before pulling**: `OS/Cache/` for today + today's ledger entries. Cache hit = no call. A second pull needs an explicit user order ("refetch gmail") or a time-critical reason — and gets logged as an override.
+* **Writes don't count as pulls** but stay batched and gated (see above).
+* **On HTTP 429 or any rate-limit signal: stop that toolkit for the day**, note it in the ledger, work from cache. Never retry-loop a limit.
+* New day = new budget. Morning brief triggers the day's pulls; evening review never pulls (uses cache + ledger).
+
 ---
 
 # Credential and Authentication Policy
@@ -1359,7 +1370,8 @@ OS/
 ├── State.md    # baseline: objectives/KR summary, connections, autonomy, preferences
 ├── Ledger.md   # append-only progress log — every session appends one entry
 ├── Briefs/     # dated briefs: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
-└── Reviews/    # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
+├── Reviews/    # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
+└── Cache/      # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
 ```
 
 ## Ledger logging (mandatory)
