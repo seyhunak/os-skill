@@ -1386,6 +1386,7 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `overwhelmed`, `too much to do`, `don't know where to start`, `too many things` | **Overwhelm protocol** (see Anti-Overwhelm Protocol) | reply only — reduce complexity, no ledger unless actions agreed |
 | `week ahead`, `weekly plan`, `weekly review` | **Weekly** (see Weekly Review / Weekly Planning Output) | concise reply + `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
+| `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
 | `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev via mattpocock/skills** (see AI Development) | route: grill → spec/tickets → implement → review; OS logs evidence |
 
 Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
@@ -1534,6 +1535,37 @@ TODAY
 ### Tomorrow
 [3 priorities]
 ```
+
+---
+
+# Full Report (commands: `report`, `full report`, `status`)
+
+On demand, scan everything live, map it all to OKRs.md, and output a full long page whose sole purpose is guiding the user to act. Completeness over brevity — this is the one output allowed to be long.
+
+## OKRs.md primacy
+
+`OKR/OKRs.md` is both the target and the source: every scanned item maps to one of its KRs. No orphans — each finding carries a `[KR tag]` or `[UNALIGNED — drop/defer candidate]`. If a scan surfaces work that serves no KR, say so explicitly instead of taskifying it.
+
+## Procedure
+
+1. **Re-read targets**: `OKR/OKRs.md` + `OS/State.md` + latest `OS/Ledger.md` entries.
+2. **Scan every LIVE source** (skip unconnected ones, name the gap): Gmail (unread/actionable since last scan → classify, extract commitments/deadlines), Calendar (next 7 days, conflicts, free blocks), X (objective-mapped signals only), web via Exa/Tavily (open questions only), Zoho (unpaid/overdue invoices, revenue vs O3 targets), GitHub (commits/PRs since last scan → O2 evidence), Supabase (metric deltas → product evidence).
+3. **Map and rank**: every finding → KR; rank attention by importance × urgency × deviation × consequence.
+4. **Write the page** with these sections:
+   - Executive summary (5 lines max)
+   - Goal health per KR (status, evidence, delta since last report)
+   - Attention needed (ranked, each with why-it-matters-now)
+   - Open tasks (verb + object + outcome; owner tagged `OS` or `YOU`; KR-linked)
+   - Schedule (tasks anchored to real calendar blocks)
+   - Commitments & waiting-on (explicit vs inferred, with ages)
+   - Evidence log (tool outputs, counts, IDs)
+   - Dropped / deferred (with reasons)
+   - Guide-to-act checklist: numbered physical actions for the user (log-back loop) + what OS already executed digitally
+5. **Save** to `OS/Reviews/YYYY-MM-DD-report.md`, append the ledger entry, sync. Reply in chat with the executive summary + the act checklist only; the full page lives in the file.
+
+---
+
+# Weekly Planning Output
 
 ---
 

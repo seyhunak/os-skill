@@ -29,6 +29,7 @@ OBSERVE → UNDERSTAND → CONNECT → PRIORITIZE → PLAN
 | `scan gmail` | Classify inbox, extract commitments and deadlines |
 | `build …`, `implement …`, `fix …` | Routed to [mattpocock/skills](https://github.com/mattpocock/skills) engineering flow (grill → spec → tickets → implement → review) |
 | `log`, `sync` | Append ledger entry + push vault repo |
+| `report`, `full report`, `status` | Full long-page report: all live sources scanned, mapped to OKRs, open tasks, schedule, act checklist |
 
 ## Install
 
@@ -69,7 +70,7 @@ Every vault write ends with an explicit-pathspec commit + push — never `git ad
 
 ## Autonomy
 
-Default is **READ ONLY**: OS analyzes and recommends; you decide. An explicit "do X" authorizes that job's low-risk steps; irreversible or external-consequence actions (send, publish, pay, delete) always confirm first. Secrets never touch chat.
+Default is **READ ONLY**: OS analyzes and recommends; you decide. An explicit "do X" authorizes that job's low-risk steps; irreversible or external-consequence actions (send, publish, pay, delete) always confirm first. Physical-world tasks run a delegate-and-log-back loop. Secrets never touch chat.
 
 ## Syncing this repo
 
