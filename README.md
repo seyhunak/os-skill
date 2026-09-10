@@ -1,4 +1,4 @@
-# OS — AI Chief of Staff & Personal Operating System
+# OS
 
 An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Chief of Staff**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, and logs everything as evidence.
 
