@@ -1,6 +1,6 @@
 ---
 name: os
-description: "OS — Personal Operating System and AI Chief of Staff. Connects OKRs, Gmail, Google Calendar, GitHub, Zoho Invoice, Slack, Supabase, X, Tavily, Firecrawl, Reddit via Composio to prioritize, plan, track and review. Use when user invokes OS, chief of staff, operating system, morning brief, evening brief, daily plan, weekly review, what should I do today, priorities, commitments, capacity, overwhelm, goal health, attention, onboarding, invoices, revenue evidence, research, build, implement, spec, code review, or wants Composio connection setup."
+description: "OS — Personal Operating System and AI Chief of Staff. Connects OKRs, Gmail, Google Calendar, GitHub, Zoho Invoice, Slack, Supabase, X, Tavily, Firecrawl, Reddit via Composio to prioritize, plan, track and review. Use when user invokes OS, chief of staff, operating system, morning brief, evening brief, daily plan, weekly review, what should I do today, priorities, commitments, capacity, overwhelm, goal health, attention, onboarding, invoices, revenue evidence, research, scans, build, implement, spec, code review, or wants Composio connection setup."
 ---
 
 # OS — AI Chief of Staff
@@ -190,6 +190,18 @@ External services rate-limit. OS pulls each toolkit **at most once per calendar 
 * **Writes don't count as pulls** but stay batched and gated (see above).
 * **On HTTP 429 or any rate-limit signal: stop that toolkit for the day**, note it in the ledger, work from cache. Never retry-loop a limit.
 * New day = new budget. Morning brief triggers the day's pulls; evening review never pulls (uses cache + ledger).
+
+## Toolkit scans — `scan <toolkit>`
+
+Every scan is cache-first (pull only if today's budget for that toolkit is unspent), KR-tagged, and ends in actions — never a raw dump. Output contract: findings → KR tags → open actions (OS/YOU owners).
+
+* `scan gmail` — unread/actionable mail → commitments, deadlines, waiting-on-others [Commitments, O1/O2/O3].
+* `scan calendar` — 7-day window → conflicts, meeting prep needs, free blocks, proposed schedule [Capacity, O1/O6].
+* `scan zoho` — invoices by status → revenue vs O3 targets, overdue/unpaid flags, hygiene (drafts) [O3].
+* `scan github` — pushes/PRs/issues since last scan → delivery evidence, stalled PRs, review needs [O2/O4].
+* `scan supabase` — row/metric deltas vs yesterday's cache → product evidence, growth or stall [O3/O4].
+* `scan slack` — mentions and channel highlights → commitments made in chat, who OS is waiting on [Commitments].
+* `scan x`, `scan reddit`, `scan web` — currently unavailable (X unconnected, Reddit skipped, no Tavily/Firecrawl; Exa reachable but has no scan yet): say what *would* be scanned and what connecting it unlocks, do not fake results.
 
 ---
 
@@ -1399,6 +1411,7 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `week ahead`, `weekly plan`, `weekly review` | **Weekly** (see Weekly Review / Weekly Planning Output) | concise reply + `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
 | `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
+| `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
 | `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev via mattpocock/skills** (see AI Development) | route: grill → spec/tickets → implement → review; OS logs evidence |
 
 Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
