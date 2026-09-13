@@ -186,7 +186,7 @@ External services rate-limit. OS pulls each toolkit **at most once per calendar 
 
 * **Pull once**: first need of the day triggers one live fetch per toolkit (narrow queries, small limits — e.g. 10 messages, 7-day calendar window).
 * **Cache immediately**: save to `OS/Cache/YYYY-MM-DD-<toolkit>.md` with fetch timestamp, account ID, and the distilled facts (summaries + IDs, never raw dumps). Every later brief/report/scan reads the cache file.
-* **Check before pulling**: `OS/Cache/` for today + today's ledger entries. Cache hit = no call. A second pull needs an explicit user order ("refetch gmail") or a time-critical reason — and gets logged as an override.
+* **Check before pulling**: `OS/Cache/` for today + today's ledger entries. Cache hit = no call. A second pull needs an explicit user order ("refetch gmail") or a time-critical reason — and gets logged as an override. Previous-day cache files live in `OS/Archives/Cache/` (see Retention policy) — a cache miss there is not a reason to pull.
 * **Writes don't count as pulls** but stay batched and gated (see above).
 * **On HTTP 429 or any rate-limit signal: stop that toolkit for the day**, note it in the ledger, work from cache. Never retry-loop a limit.
 * New day = new budget. Morning brief triggers the day's pulls; evening review never pulls (uses cache + ledger).
@@ -1382,9 +1382,27 @@ OS/
 ├── State.md    # baseline: objectives/KR summary, connections, autonomy, preferences
 ├── Ledger.md   # append-only progress log — every session appends one entry
 ├── Briefs/     # dated briefs: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
+│               #   + active prep files: YYYY-MM-DD-<topic>.md
 ├── Reviews/    # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
-└── Cache/      # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
+├── Cache/      # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
+└── Archives/   # retired Briefs/Cache/Reviews files from previous days
+    ├── Briefs/
+    ├── Cache/
+    └── Reviews/
 ```
+
+## Retention policy — current day only, archive on the fly
+
+`Briefs/`, `Cache/`, and `Reviews/` are **single-day working folders**. They must hold only the **current day's** generated files. As soon as a new day's brief/cache is generated, the previous day's files move to `OS/Archives/<subfolder>/`.
+
+Reason: the OS keeps references across day boundaries for tracking (ledger, carryover, upcoming commitments), but a working folder that accumulates weeks of files becomes a second source of cognitive load — exactly what the system exists to prevent. Archives are still in the vault, still git-synced, still searchable. They are just not in the active working set.
+
+Rules:
+- **Current day only** in `Briefs/`, `Cache/`, `Reviews/`.
+- **Move, don't copy** — previous-day files relocate to `OS/Archives/<Briefs|Cache|Reviews>/` at the start of the next day's first write.
+- **Active prep files** (e.g. `2026-09-14-clario-prep.md`) stay in `Briefs/` while the event they serve is upcoming, and archive with the brief they accompany.
+- **Ledger.md and State.md never archive** — they are continuous by design.
+- **Do not delete.** Archive is a move. If something is genuinely worthless, say so in the ledger; the file still lives.
 
 ## Ledger logging (mandatory)
 

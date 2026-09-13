@@ -254,10 +254,16 @@ Your existing systems stay the source of truth (Gmail = communication, Calendar 
 └── OS/
     ├── State.md     # baseline: KR summary, connections, autonomy, preferences
     ├── Ledger.md    # append-only OS progress log (one entry per session)
-    ├── Briefs/      # YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
-    ├── Reviews/     # YYYY-MM-DD-report.md, YYYY-Wxx.md, YYYY-MM.md
-    └── Cache/       # YYYY-MM-DD-<toolkit>.md (daily pulls, distilled facts)
+    ├── Briefs/      # current day only: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md + active prep files
+    ├── Reviews/     # current day only: YYYY-MM-DD-report.md, YYYY-Wxx.md, YYYY-MM.md
+    ├── Cache/       # current day only: YYYY-MM-DD-<toolkit>.md (daily pulls, distilled facts)
+    └── Archives/    # retired Briefs/Cache/Reviews files from previous days
+        ├── Briefs/
+        ├── Cache/
+        └── Reviews/
 ```
+
+**Retention policy:** `Briefs/`, `Cache/`, and `Reviews/` hold only the **current day's** files. When a new day's brief/cache is generated, the previous day's files move to `OS/Archives/<subfolder>/` (move, never copy, never delete). `Ledger.md` and `State.md` are continuous and never archive.
 
 Reference layout (7 objectives): leadership role · execution leader · consulting revenue · AI-native OS · financial optionality · functional discipline · bigger life. Adapt `OKRs.md` to yours — the skill reads whatever objectives it finds.
 
