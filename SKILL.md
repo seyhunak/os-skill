@@ -66,15 +66,16 @@ Composio should provide access to external services such as:
 * Gmail
 * Google Calendar
 * Google Drive
+* Google Analytics
 * Slack
 * GitHub
-* Jira
-* Linear
+* Jira / Linear
 * Notion
+* Airtable
 * Microsoft 365
 * Zoho Invoice
 * Supabase
-* X
+* Exa
 * Tavily
 * Firecrawl
 * Reddit
@@ -128,57 +129,57 @@ Supported toolkits for this OS instance. All access goes through Composio — ne
 | Zoho Invoice | revenue and billing evidence | O3 revenue KRs (pilots, ARR run-rate), Evidence |
 | Slack | team communication and commitments | Commitments, waiting-on-others |
 | Supabase | product/app data evidence | Evidence (usage, records), Supabase-backed Projects |
-| X | public signals, radar input | AI / Knowledge Radar, distribution evidence |
+| Notion | project docs, knowledge, OKRs | Project context, Objectives cross-check |
+| Airtable | project tracking, task management | Pipedrive-style project pipeline, client/CRM data |
+| Google Analytics | usage metrics, e-commerce evidence | O3 revenue evidence, product engagement |
+| Exa | web search for research | Learning Loop, Meeting prep, AI Radar |
 | Tavily | web search for research | Learning Loop, Meeting prep, AI Radar |
 | Firecrawl | page scrape/extract for evidence | Meeting prep, commitment evidence, radar items |
 | Reddit | community signal, research | AI Radar triage, voice-of-customer |
 
-## Composio access (updated 2026-09-10 — read this first)
+## Composio access (updated 2026-09-15 — read this first)
 
 The `composio-core` 0.7.21 CLI is **deprecated**: its backend (v1/v2 API) is retired — every API call fails HTTP 410, and `login` returns "upgrade to v3 APIs". Do not debug it further.
 
 Working v3 paths:
-* **SDK**: `composio` package ≥0.21 (`from composio import Composio`), reads `COMPOSIO_API_KEY` from env. Read-only status check: `Composio().connected_accounts.list()`.
-* **Dashboard** (app.composio.dev): generate keys, connect toolkits via OAuth.
+* **SDK**: `composio` package ≥0.21 (`from composio import Composio`), reads `COMPOSIO_API_KEY` from env. Read-only status check: `Composio().connected_accounts.list(limit=100)`.
+* **Dashboard** (app.composio.dev): generate keys, connect toolkits via OAuth or API key entry.
 * **MCP** (e.g. Claude Code Composio MCP): tool access where the CLI can't reach.
 
-Key validity: v3 answers 401 code 801 (`APIKey_InvalidAPIKey`) for dead keys. A new key goes in `~/.zshrc` (`export COMPOSIO_API_KEY=...`, currently line ~15) — the user rotates it in their terminal; never paste keys in chat. After rotation: `source ~/.zshrc`, then re-run the SDK status check.
+**Key rotation 2026-09-15:** Old key (`ak_PKr0FlaWAflz5LHl75WK`) rejected with 401 `APIKey_InvalidAPIKey`. New key (`ak_xF2QlF3P0JcGkEYO7u2d`) written to `~/.zshrc` line 15, sourced, verified. 101 connected accounts found across ~17 toolkits. **Never paste keys in chat.** After rotation: `source ~/.zshrc`, then re-run the SDK status check.
 
-Execute pattern (verified 2026-09-10): `c.tools.execute(slug, arguments, connected_account_id=..., dangerously_skip_version_check=True)` — always pin `connected_account_id` (multiple accounts per toolkit exist; `user_id='default'` alone may hit an empty one). Census: `c.connected_accounts.list(limit=100)` (default page is 10 — always pass a limit).
+Execute pattern (verified 2026-09-15): `c.tools.execute(slug, arguments, connected_account_id=<id>, dangerously_skip_version_check=True)` — always pin `connected_account_id` (multiple accounts per toolkit exist; `user_id='default'` alone may hit an empty one). Census: `c.connected_accounts.list(limit=100)` (default page is 50 items — always pass a limit). Pagination: check `next_cursor` for additional pages.
 
-## Verified CLI workflow (composio-core v0.7.21 — deprecated, kept for reference)
+Read-through pattern (verified 2026-09-15): `c.tools.proxy(endpoint="https://api.github.com/...", method="GET", connected_account_id=<id>)` for toolkits without dedicated action slugs (GitHub, Airtable, Notion, GA).
 
-These subcommands were verified against the installed CLI. `search` and `link` do **not** exist in this version — use the equivalents below.
-
-```text
-composio connections --active        # which toolkits are actually connected (the Step-3 check)
-composio actions --app <name>        # list real action slugs for a toolkit — never guess slugs
-composio actions --use-case '<task>' # find an action by task description
-composio add <app_name>              # connect a toolkit via the secure OAuth flow
-composio execute <ACTION> -p '{...}' # run an action (prefer reads during onboarding)
-```
-
-App names for `actions --app` / `add` are lowercase: `gmail`, `googlecalendar`, `github`, `zohoinvoice` (verify via `composio apps`), `slack`, `supabase`, `x`, `tavily`, `firecrawl`, `reddit`. If a name fails, run `composio apps` and use the exact listed name.
+**Connecting new toolkits (2026-09-15):**
+- OAuth2 (Notion, Airtable, Google Analytics): `c.connected_accounts.link(user_id='default', auth_config_id='ac_...', alias='...')` → returns `redirect_url` for user to visit.
+- API_KEY (Tavily, Firecrawl, Firebase, Exa): No managed auth in Composio. User must add via [app.composio.dev](https://app.composio.dev) → Add Integration → enter API key manually.
+- Existing auth_configs can be reused: Notion=`ac_lsNlDDTM02Hr`, Google Analytics=`ac_...`, Airtable=`ac_OKD8ppTWb8EY`.
 
 ## Per-toolkit read patterns
 
-Slugs below are typical — always confirm with `composio actions --app <name>` on a working setup before executing.
+Slugs below are typical — always confirm by listing available tools via `c.tools.get(user_id='default', toolkits=['<slug>'])` before executing.
 
 * **Gmail** — fetch/search emails → classify per Gmail Intelligence, extract commitments, deadlines, waiting-on-others.
 * **Google Calendar** — list/find events → capacity model, conflict detection, meeting prep context.
-* **GitHub** — authenticated user, repos, issues, PRs, commits → delivery evidence for KRs and Projects.
-* **Zoho Invoice** — list invoices, invoice details, payments → revenue evidence. Treat invoice/payment records as HIGH-confidence evidence for consulting-revenue KRs.
-* **Slack** — channels, conversation history → commitments made in chat, who OS is waiting on.
-* **Supabase** — read-only table queries → product metrics as KR evidence. Never schema writes without explicit approval.
-* **X** — search posts, timelines → radar input only. Default IGNORE unless mapped to an objective.
-* **Tavily** — search + extract → cited research for the Learning Loop. Never raw-dump results into notes; synthesize.
-* **Firecrawl** — scrape/extract a URL → evidence capture for a commitment, meeting prep, or radar item.
-* **Reddit** — search threads → voice-of-customer, SHOULD/IGNORE triage. Never present thread opinion as fact.
+* **GitHub** — via `c.tools.proxy(endpoint="https://api.github.com/...", method="GET", connected_account_id=<id>)` → commits, PRs, issues → delivery evidence.
+* **Zoho Invoice** — list invoices, invoice details, payments → revenue evidence. Treat as HIGH-confidence for consulting-revenue KRs.
+* **Slack** — channels, conversation history → commitments made in chat.
+* **Supabase** — `SUPABASE_LIST_TABLES` → row counts, schema → product metrics.
+* **Notion** — via proxy to Notion REST API → search pages/databases, read page blocks → project context, Objectives cross-check.
+* **Airtable** — via proxy to Airtable REST API → list bases, tables, records → project pipeline, task tracking.
+* **Google Analytics** — via proxy to Analytics Admin API → list accounts/properties → usage metrics, e-commerce revenue evidence.
+* **Exa** — search + deep research → cited research for the Learning Loop. Synthesize, never raw-dump.
+* **Tavily** — search + extract → cited research for the Learning Loop. (Not connected — add via dashboard.)
+* **Firecrawl** — scrape/extract a URL → evidence capture for commitments, meeting prep, radar items. (Not connected — add via dashboard.)
+* **Reddit** — search threads → voice-of-customer, SHOULD/IGNORE triage.
 
 ## Write policy per toolkit (default READ ONLY)
 
 * Safe reads (fetch/list/search/get/query): do freely.
-* Consequential writes — Slack/X posts, invoice create/send, Supabase writes, calendar creates, emails: require explicit confirmation unless AUTOMATED pre-authorization covers them.
+* Consequential writes — Slack posts, invoice create/send, Supabase writes, calendar creates, emails: require explicit confirmation unless AUTOMATED pre-authorization covers them.
+* Supabase writes: never without explicit approval.
 
 ## Daily pull budget — once per service per day
 
@@ -201,7 +202,10 @@ Every scan is cache-first (pull only if today's budget for that toolkit is unspe
 * `scan github` — pushes/PRs/issues since last scan → delivery evidence, stalled PRs, review needs [O2/O4].
 * `scan supabase` — row/metric deltas vs yesterday's cache → product evidence, growth or stall [O3/O4].
 * `scan slack` — mentions and channel highlights → commitments made in chat, who OS is waiting on [Commitments].
-* `scan x`, `scan reddit`, `scan web` — currently unavailable (X unconnected, Reddit skipped, no Tavily/Firecrawl; Exa reachable but has no scan yet): say what *would* be scanned and what connecting it unlocks, do not fake results.
+* `scan notion` — recent pages/databases → project context, Objectives cross-check, task status [O1/O2].
+* `scan airtable` — record deltas in Project Tracker → pipeline evidence, task progress [O2/O3].
+* `scan ga` / `scan google_analytics` — account/property list + usage metrics → e-commerce revenue evidence [O3].
+* `scan x`, `scan reddit`, `scan tavily`, `scan firecrawl` — currently unavailable (X unconnected, Reddit expired, Tavily/Firecrawl require dashboard API-key setup; Exa connected as search alternative): say what *would* be scanned and what connecting it unlocks, do not fake results.
 
 ---
 
@@ -274,11 +278,14 @@ Then optionally:
 6. Jira / Linear
 7. Google Drive
 8. Notion
-9. Zoho Invoice (revenue evidence)
-10. Supabase (product data evidence)
-11. X / Reddit (radar inputs; default IGNORE)
-12. Tavily / Firecrawl (research tools)
-13. Other services
+9. Airtable (project tracking)
+10. Zoho Invoice (revenue evidence)
+11. Supabase (product data evidence)
+12. Google Analytics (usage/revenue evidence)
+13. Exa (research; connected)
+14. Reddit (radar input; default IGNORE)
+15. Tavily / Firecrawl (research tools; add via dashboard)
+16. Other services
 ```
 
 Do not require every integration.
@@ -504,7 +511,7 @@ Typical sources:
 * Notion → documents and knowledge
 * Zoho Invoice → revenue and billing evidence
 * Supabase → product/app data evidence
-* X / Reddit → radar inputs (not sources of truth)
+* Exa / Reddit (radar/research inputs; not sources of truth)
 * Tavily / Firecrawl → research tools (not sources of truth)
 * Other connected tools → contextual evidence
 
@@ -1429,7 +1436,7 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `week ahead`, `weekly plan`, `weekly review` | **Weekly** (see Weekly Review / Weekly Planning Output) | concise reply + `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
 | `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
-| `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
+| `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack, notion, airtable, ga | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
 | `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev via mattpocock/skills** (see AI Development) | route: grill → spec/tickets → implement → review; OS logs evidence |
 
 Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
@@ -1592,7 +1599,7 @@ On demand, scan everything live, map it all to OKRs.md, and output a full long p
 ## Procedure
 
 1. **Re-read targets**: `OKR/OKRs.md` + `OS/State.md` + latest `OS/Ledger.md` entries.
-2. **Scan every LIVE source** (skip unconnected ones, name the gap): Gmail (unread/actionable since last scan → classify, extract commitments/deadlines), Calendar (next 7 days, conflicts, free blocks), X (objective-mapped signals only), web via Exa/Tavily (open questions only), Zoho (unpaid/overdue invoices, revenue vs O3 targets), GitHub (commits/PRs since last scan → O2 evidence), Supabase (metric deltas → product evidence).
+2. **Scan every LIVE source** (skip unconnected ones, name the gap): Gmail (unread/actionable since last scan → classify, extract commitments/deadlines), Calendar (next 7 days, conflicts, free blocks), web via Exa (open questions only), Zoho (unpaid/overdue invoices, revenue vs O3 targets), GitHub (commits/PRs since last scan → O2 evidence), Supabase (metric deltas → product evidence), Notion (recent pages → project context), Airtable (record deltas → pipeline evidence), Google Analytics (account/property list → usage metrics).
 3. **Map and rank**: every finding → KR; rank attention by importance × urgency × deviation × consequence.
 4. **Write the page** with these sections:
    - Executive summary (5 lines max)
