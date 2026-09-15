@@ -94,7 +94,7 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 | `week ahead`, `weekly plan`, `weekly review` | **Weekly** | Strategic focus · top outcomes · commitments · at-risk items · calendar constraints · stop/defer list → `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | Appends ledger entry + commits + pushes the vault |
 | `report`, `full report`, `status` | **Full Report** | Scans all live sources, maps everything to OKRs, ranked attention list, open tasks with `OS`/`YOU` owners, schedule, commitments & waiting-on, evidence log, dropped/deferred, act checklist → `OS/Reviews/YYYY-MM-DD-report.md`. The one output allowed to be long. |
-| `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
+| `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` / `ga` | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
 | `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev routing** | Grill → spec/tickets → implement → review; OS logs the evidence |
 
 ---
@@ -144,12 +144,15 @@ Composio access details (verified):
 | Zoho Invoice | Revenue and billing evidence | Revenue KRs (pilots, ARR run-rate) |
 | Slack | Team communication and commitments | Waiting-on-others |
 | Supabase | Product/app data evidence (read-only by default) | Usage and product KRs |
-| X | Public signals, radar input (default IGNORE unless KR-mapped) | Knowledge radar |
-| Tavily | Web search for research (cited, synthesized — never raw-dumped) | Learning loop, meeting prep |
+| Notion | Project docs, knowledge, OKRs | Project context, Objectives cross-check |
+| Airtable | Project tracking, task management | Project pipeline, client/CRM data |
+| Google Analytics | Usage metrics, e-commerce evidence | Revenue KRs, product engagement |
+| Exa | Web search for research (cited, synthesized) | Learning loop, meeting prep, radar |
+| Tavily | Web search for research | Learning loop, meeting prep, radar |
 | Firecrawl | Page scrape/extract for evidence | Meeting prep, commitment evidence |
-| Reddit | Community signal, voice-of-customer (triage SHOULD/IGNORE) | Radar, research |
+| Reddit | Community signal, voice-of-customer (triage) | Radar, research |
 
-Bonus toolkits observed working in the reference setup: Sheets, Docs, Tasks, Vercel, HubSpot, LeadIQ, Exa (Exa can substitute Tavily/Firecrawl for web search until those are connected).
+Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, HubSpot, LeadIQ, Calendly, Asana, SerpApi, Bugsnag, Todoist (all connected; Exa available as search alternative to Tavily/Firecrawl).
 
 **Write policy (default READ ONLY):** safe reads (fetch/list/search/get/query) run freely. Consequential writes — posts, invoices, product writes, calendar creates, outbound emails — require explicit confirmation unless pre-authorized. An explicit task order ("do X") authorizes that job's low-risk reversible steps, but never irreversible ones.
 
