@@ -136,8 +136,12 @@ Supported toolkits for this OS instance. All access goes through Composio — ne
 | Tavily | web search for research | Learning Loop, Meeting prep, AI Radar |
 | Firecrawl | page scrape/extract for evidence | Meeting prep, commitment evidence, radar items |
 | Reddit | community signal, research | AI Radar triage, voice-of-customer |
+| Asana | workspaces, projects, tasks | O2 delivery evidence, task source |
+| HubSpot | contacts, companies pipeline | O3 pipeline evidence (contacts/conversations) |
+| Todoist | all tasks, due dates, priorities | Task source, commitment capture |
+| Linear | issues across teams (GraphQL) | O2 delivery evidence, engineering tracker |
 
-## Composio access (updated 2026-09-15 — read this first)
+## Composio access (updated 2026-09-16 — read this first)
 
 The `composio-core` 0.7.21 CLI is **deprecated**: its backend (v1/v2 API) is retired — every API call fails HTTP 410, and `login` returns "upgrade to v3 APIs". Do not debug it further.
 
@@ -146,16 +150,23 @@ Working v3 paths:
 * **Dashboard** (app.composio.dev): generate keys, connect toolkits via OAuth or API key entry.
 * **MCP** (e.g. Claude Code Composio MCP): tool access where the CLI can't reach.
 
-**Key rotation 2026-09-15:** Old key (`ak_PKr0FlaWAflz5LHl75WK`) rejected with 401 `APIKey_InvalidAPIKey`. New key (`ak_xF2QlF3P0JcGkEYO7u2d`) written to `~/.zshrc` line 15, sourced, verified. 101 connected accounts found across ~17 toolkits. **Never paste keys in chat.** After rotation: `source ~/.zshrc`, then re-run the SDK status check.
+**Key rotation 2026-09-16:** user-supplied fresh key (stored only in `~/.zshrc` line 15, never in chat or vault), verified via SDK: 50 connected accounts, core ACTIVE (gmail ×3, calendar ×3, github, supabase, slack, zoho ×2, notion, airtable, GA, asana, hubspot, todoist, linear). Exa absent from census. **Never paste keys in chat.** After rotation: `source ~/.zshrc`, then re-run the SDK status check. (Prior rotation 2026-09-15 details in git history.)
 
 Execute pattern (verified 2026-09-15): `c.tools.execute(slug, arguments, connected_account_id=<id>, dangerously_skip_version_check=True)` — always pin `connected_account_id` (multiple accounts per toolkit exist; `user_id='default'` alone may hit an empty one). Census: `c.connected_accounts.list(limit=100)` (default page is 50 items — always pass a limit). Pagination: check `next_cursor` for additional pages.
 
 Read-through pattern (verified 2026-09-15): `c.tools.proxy(endpoint="https://api.github.com/...", method="GET", connected_account_id=<id>)` for toolkits without dedicated action slugs (GitHub, Airtable, Notion, GA).
 
+Proxy path lessons (verified 2026-09-16 — the proxy base already includes any version prefix, so strip it):
+* **Asana**: paths WITHOUT `/api/1.0` — `/users/me`, `/workspaces`, `/projects?workspace=<gid>`, `/tasks?project=<gid>&opt_fields=name,completed,modified_at,assignee.name`. A `/api/1.0/...` path returns `{"errors":[{"message":"No matching route"}]}` — which parses as empty data, so always dump raw keys on first use of a new path.
+* **Linear** (GraphQL-only): POST `/graphql` with `{'query': ...}` — e.g. `query { issues(first:50){nodes{id identifier title state{name type} priority team{name} updatedAt}} viewer{name email} }`.
+* **Todoist**: GET `/api/v1/tasks?limit=200` → `results` array (paginated via `next_cursor`).
+* **HubSpot**: POST `/crm/v3/objects/contacts/search` and `/companies/search` with `{'limit':1}` → `total`; GET list with `?properties=` for detail. Leads object requires Sales Hub — absent portals return no total.
+
 **Connecting new toolkits (2026-09-15):**
 - OAuth2 (Notion, Airtable, Google Analytics): `c.connected_accounts.link(user_id='default', auth_config_id='ac_...', alias='...')` → returns `redirect_url` for user to visit.
 - API_KEY (Tavily, Firecrawl, Firebase, Exa): No managed auth in Composio. User must add via [app.composio.dev](https://app.composio.dev) → Add Integration → enter API key manually.
 - Existing auth_configs can be reused: Notion=`ac_lsNlDDTM02Hr`, Google Analytics=`ac_...`, Airtable=`ac_OKD8ppTWb8EY`.
+- OAuth2 (Asana, HubSpot, Todoist, Linear — all verified 2026-09-16): same `link()` flow with managed configs — Asana=`ac_3Oo5aS473ZfR`, Todoist=`ac_7HDZCNQjPb1d`, Linear=`ac_uxrQ7bakjsro` (HubSpot via existing managed config). Pass `allow_multiple=True` if the config already has accounts. Duplicate INITIALIZING requests are safe to ignore.
 
 ## Per-toolkit read patterns
 
@@ -174,6 +185,10 @@ Slugs below are typical — always confirm by listing available tools via `c.too
 * **Tavily** — search + extract → cited research for the Learning Loop. (Not connected — add via dashboard.)
 * **Firecrawl** — scrape/extract a URL → evidence capture for commitments, meeting prep, radar items. (Not connected — add via dashboard.)
 * **Reddit** — search threads → voice-of-customer, SHOULD/IGNORE triage.
+* **Asana** — workspaces → projects → tasks (proxy, no-prefix paths) → O2 delivery evidence, revive-or-drop decisions on stale tasks.
+* **HubSpot** — contacts/companies totals + detail → O3 pipeline evidence. Self/sample records don't count — first real prospect is the moment this source starts counting.
+* **Todoist** — all tasks → live task source, commitment capture. A verified-empty list is a signal, not an error.
+* **Linear** — issues via GraphQL → O2 throughput/completion evidence, engineering tracker alongside the per-repo issue tracker.
 
 ## Write policy per toolkit (default READ ONLY)
 
@@ -205,7 +220,20 @@ Every scan is cache-first (pull only if today's budget for that toolkit is unspe
 * `scan notion` — recent pages/databases → project context, Objectives cross-check, task status [O1/O2].
 * `scan airtable` — record deltas in Project Tracker → pipeline evidence, task progress [O2/O3].
 * `scan ga` / `scan google_analytics` — account/property list + usage metrics → e-commerce revenue evidence [O3].
+* `scan asana` — workspaces → projects → tasks → stale-task revive-or-drop, delivery evidence [O2].
+* `scan hubspot` — contacts/companies totals → pipeline evidence, first-real-prospect watch [O3].
+* `scan todoist` — all tasks → commitment capture, task-source truth [Commitments].
+* `scan linear` — issues → throughput, stalled/canceled ratio, tracker pairing [O2].
 * `scan x`, `scan reddit`, `scan tavily`, `scan firecrawl` — currently unavailable (X unconnected, Reddit expired, Tavily/Firecrawl require dashboard API-key setup; Exa connected as search alternative): say what *would* be scanned and what connecting it unlocks, do not fake results.
+
+## Notifications & background daemon
+
+On macOS, OS can post to Notification Center with no integration: `osascript -e 'display notification "<body>" with title "OS" sound name "Glass"'`. Local Mac only — for off-desk reach use Slack DM (connected workspace).
+
+Rules:
+* Under READ ONLY, each notification class needs approval once (e.g. "brief filed", "deadline risk"), then fires without re-asking. Never invent new classes mid-session.
+* Reference setup (verified 2026-09-16): `~/.os-daemon/os-summary.sh` + `~/Library/LaunchAgents/com.seyhun.os-daemon.plist` (`StartInterval` 10800, GUI domain so notifications display). The script is **cache-first by construction** — it reads only `OS/Cache/`, `OS/Briefs/`, `OS/Ledger.md` (no Composio import, no key, no network), posts one summary notification, appends to `~/.os-daemon/daemon.log`, makes zero vault writes. Quiet hours 23:00–07:00 skip silently.
+* Live pulls stay exclusive to the morning-brief session (first run of the day). The daemon never pulls — that is the invariant, not an optimization.
 
 ---
 

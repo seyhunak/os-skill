@@ -151,8 +151,12 @@ Composio access details (verified):
 | Tavily | Web search for research | Learning loop, meeting prep, radar |
 | Firecrawl | Page scrape/extract for evidence | Meeting prep, commitment evidence |
 | Reddit | Community signal, voice-of-customer (triage) | Radar, research |
+| Asana | Workspaces, projects, tasks | Delivery evidence, task source |
+| HubSpot | Contacts, companies pipeline | Revenue pipeline evidence |
+| Todoist | All tasks, due dates, priorities | Task source, commitment capture |
+| Linear | Issues across teams (GraphQL) | Delivery evidence, engineering tracker |
 
-Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, HubSpot, LeadIQ, Calendly, Asana, SerpApi, Bugsnag, Todoist (all connected; Exa available as search alternative to Tavily/Firecrawl).
+Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, LeadIQ, Calendly, SerpApi, Bugsnag (all connected; Exa absent from the 09-16 census — search is currently a gap).
 
 **Write policy (default READ ONLY):** safe reads (fetch/list/search/get/query) run freely. Consequential writes — posts, invoices, product writes, calendar creates, outbound emails — require explicit confirmation unless pre-authorized. An explicit task order ("do X") authorizes that job's low-risk reversible steps, but never irreversible ones.
 
@@ -180,8 +184,18 @@ Every scan is cache-first (pull only if today's budget for that toolkit is unspe
 - `scan github` — pushes/PRs/issues since last scan → delivery evidence, stalled PRs.
 - `scan supabase` — row/metric deltas vs yesterday → product evidence, growth or stall.
 - `scan slack` — mentions and highlights → commitments made in chat.
+- `scan asana` — workspaces → projects → tasks → revive-or-drop, delivery evidence.
+- `scan hubspot` — contacts/companies totals → pipeline evidence.
+- `scan todoist` — all tasks → commitment capture.
+- `scan linear` — issues → throughput, stalled/canceled ratio.
 
 Output contract: findings → KR tags → open actions with `OS`/`YOU` owners. Unconnected toolkits say what *would* be scanned and what connecting unlocks — results are never faked.
+
+---
+
+## Notifications & daemon
+
+On macOS, OS notifies via Notification Center (`osascript`, no integration needed). Each notification class is approved once, then fires freely. Reference: `~/.os-daemon/os-summary.sh` on a 3-hour `launchd` agent — cache-first by construction (reads only `OS/Cache/`, `OS/Briefs/`, `OS/Ledger.md`; never calls Composio), quiet hours 23:00–07:00. Live pulls stay exclusive to the morning brief.
 
 ---
 
@@ -378,7 +392,7 @@ Any agent that loads `SKILL.md`-style skills: Claude Code (`~/.claude/skills/os/
 - [ ] Calendar write-back (proposed blocks → confirmed events, gated)
 - [ ] Meeting prep packs (purpose · participants · history · open questions · desired outcome)
 - [ ] Weekly review automation against the ledger
-- [ ] More evidence adapters (Linear/Jira, Notion, Drive)
+- [ ] More evidence adapters (Jira, Notion, Drive — Linear connected 09-16)
 - [ ] Per-repo engineering setup guide (`docs/engineering.md`)
 
 ---
