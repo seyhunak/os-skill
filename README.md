@@ -78,7 +78,7 @@ OBSERVE → UNDERSTAND → CONNECT → PRIORITIZE → PLAN
 | **Log** | Every session appends one entry to `OS/Ledger.md` (done · KR deltas · decisions · carryover · at-risk flags) and syncs the vault via explicit-pathspec commit + push. Numbers over adjectives; unknown stays unknown. |
 | **Review** | Morning brief, evening brief, weekly review, monthly review, and on-demand full reports. Behavior-vs-goals drift is surfaced honestly. |
 
-Engineering work is never improvised: all builds route through a dedicated engineering skill set (grill → spec → tickets → implement → review). OS decides **why / what / when**; the engineering flow decides **how**. Outcomes return to OS as KR evidence.
+Decisions are never improvised or hedged: every genuine choice runs the Act skill's OPC protocol (options → possibilities → count → constraints → forced decision → decision document). OS decides **why / what / when**; Act decides **which**. Verdicts return to OS as ledger decisions with confidence scores and owned actions.
 
 ---
 
@@ -95,7 +95,7 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | Appends ledger entry + commits + pushes the vault |
 | `report`, `full report`, `status` | **Full Report** | Scans all live sources, maps everything to OKRs, ranked attention list, open tasks with `OS`/`YOU` owners, schedule, commitments & waiting-on, evidence log, dropped/deferred, act checklist → `OS/Reviews/YYYY-MM-DD-report.md`. The one output allowed to be long. |
 | `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` / `ga` | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
-| `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev routing** | Grill → spec/tickets → implement → review; OS logs the evidence |
+| `decide`, `act on this`, `decide for me`, `which should I choose` | **Decision routing** | OPC protocol → decision document; verdict logged, actions owned |
 
 ---
 

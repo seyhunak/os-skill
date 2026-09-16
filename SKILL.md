@@ -1,6 +1,6 @@
 ---
 name: os
-description: "OS — Personal Operating System and AI Chief of Staff. Connects OKRs, Gmail, Google Calendar, GitHub, Zoho Invoice, Slack, Supabase, X, Tavily, Firecrawl, Reddit via Composio to prioritize, plan, track and review. Use when user invokes OS, chief of staff, operating system, morning brief, evening brief, daily plan, weekly review, what should I do today, priorities, commitments, capacity, overwhelm, goal health, attention, onboarding, invoices, revenue evidence, research, scans, build, implement, spec, code review, or wants Composio connection setup."
+description: "OS — Personal Operating System and AI Chief of Staff. Connects OKRs, Gmail, Google Calendar, GitHub, Zoho Invoice, Slack, Supabase, Asana, HubSpot, Todoist, Linear via Composio to prioritize, plan, track and review. Use when user invokes OS, chief of staff, operating system, morning brief, evening brief, daily plan, weekly review, what should I do today, priorities, commitments, capacity, overwhelm, goal health, attention, onboarding, invoices, revenue evidence, research, scans, decide, act on this, force a decision, or wants Composio connection setup."
 ---
 
 # OS — AI Chief of Staff
@@ -799,51 +799,47 @@ Never solve overcommitment by creating a longer task list.
 
 ---
 
-# AI Development — mattpocock/skills (sole execution system)
+# Decision-Making — Act skill (OPC forced-decision protocol)
 
-For all engineering and AI-development work, this is the only system in use. OS never invents a parallel dev process. Division of labor:
+Whenever OS faces a genuine choice — not a lookup, a choice — it runs the Act skill's OPC protocol instead of hedging, brainstorming loosely, or inventing a parallel decision process. Source: `Projects/current/skills/act/SKILL.md`. Division of labor:
 
 * **OS decides why / what / when** — priority, capacity, next action, evidence, review, ledger.
-* **mattpocock/skills decides how** — grill → spec → tickets → implement → review, in small composable steps with the user in control.
+* **Act decides which** — extract options → analyze possibilities → apply the count → apply constraints → forced decision → decision document.
 
-## Routing — dev task → skill
+## Routing — decision → Act
 
-| Work | Route to |
+| Situation | Route to |
 |---|---|
-| Any new build or change, before code | `grill-with-docs` (align + sharpen domain language, update CONTEXT.md/ADRs) — every time |
-| Plan too big for one session | `wayfinder` (decision-ticket map on the issue tracker) |
-| Turn discussion into a buildable unit | `to-spec`, then `to-tickets` (tracer-bullet tickets with blocking edges) |
-| Build from spec/tickets | `implement` (drives `tdd` at agreed seams, closes with `code-review` before commit) |
-| Hard bug / regression | `diagnosing-bugs` (red loop → minimise → hypothesise → instrument → fix → regression-test) |
-| Issue queue triage | `triage` (state machine over triage roles) |
-| Investigate a question | `research` (high-trust sources, cited Markdown in the repo) |
-| Unfamiliar workflow, infra, credentials | `wizard` (interactive steps only a human can perform) |
-| Design quality slipping | `improve-codebase-architecture` (survey, not rescue — run every few days) |
-| Don't know which flow fits | `ask-matt` (router over the user-invoked skills) |
+| Nudge-or-drop, revive-or-drop, keep-or-kill (threads, tasks, experiments) | Full OPC protocol — these are elimination decisions, Act's home turf |
+| Which of several opportunities to pursue (offers, prospects, pilots) | Full OPC protocol with O3/O1 constraints weighted heaviest |
+| What deserves attention among competing priorities | Options = candidate priorities; constraints = attention model (importance × urgency × deviation × consequence) |
+| Tool / approach choice (build vs buy, which integration) | OPC with time/risk/resources/short-vs-long-term matrix |
+| 1–2 options, pattern is obvious | Intuitive call is acceptable — but still validate against constraints, no hedging in the verdict |
+| 6+ options | Eliminate weakest first (highest risk, lowest upside, resource-impossible), then run the count |
+| Pure execution with no open choice (send the drafted email, file the cache) | No Act run — execute directly per Task Execution rules |
 
-Model-invoked discipline (`tdd`, `codebase-design`, `code-review`, `domain-modeling`, `grilling`) applies automatically inside those flows — never bolted on separately.
+## How an Act run works inside OS
 
-## Per-repo setup (once per repo)
+1. **Extract options** — every actionable option, concrete and distinct. Vague scenario → generate 3–5 reasonable defaults. Watch for false dichotomies; expand the space.
+2. **Analyze possibilities** — per option: best case / worst case / most likely, grounded in scenario specifics (ledger numbers, inbox facts, calendar reality — never platitudes).
+3. **Apply the count** — state the option count: 1–2 intuitive, 3–5 logical comparison, 6+ eliminate-first. Say what was cut and why.
+4. **Apply constraints** — score across time / risk / resources / short-vs-long-term. OS-supplied constraints (KR targets, deadlines, capacity, autonomy level) weigh heaviest; infer 2–3 more from context when none are explicit.
+5. **Forced decision** — eliminate one by one with stated reasons until one remains. Close calls resolve by minimizing regret (better worst case wins). Never "it depends".
+6. **Decision document** — the output IS the response: Decision title, one-sentence summary, options, possibilities, the count, constraint matrix, elimination chain → verdict, 1–10 confidence score, 2–3 mental models, tactic + 3 concrete actions, one educating concept.
 
-Run `setup-matt-pocock-skills` once per repo before other engineering skills: records the issue tracker (`docs/agents/issue-tracker.md`), triage label vocabulary, and domain-doc layout (`CONTEXT.md` + `docs/adr/`). An OS engineering Project links to its repo + tracker; OS tracks outcome and next action, the repo's tracker tracks the work.
+## Rules (inherited from Act)
 
-## Install
-
-```text
-npx skills@latest add mattpocock/skills
-```
-
-Pick the skills needed and include `setup-matt-pocock-skills`. This writes editable files into the target repo — propose first, run only with explicit approval (it modifies the project). Alternative: the `mattpocock-skills` Claude Code plugin (managed bundle, auto-updates). Never install both in the same place (everything lands twice).
+No hedging. Ground every point in scenario specifics. Infer constraints when absent. Max 3 mental models, chosen for non-obvious illumination. Direct assertive language, zero filler. Ask the user only when the scenario yields fewer than 2 meaningful options or constraints directly contradict — otherwise decide.
 
 ## Evidence back into OS
 
-`implement` / `code-review` outcomes, merged specs, and closed tickets are KR evidence (O2 delivery, O4 leverage). Log them in the OS ledger with numbers (tests green, review axes passed, tickets closed), not adjectives.
+Every Act verdict lands in the OS ledger as a **Decision** (what + why, 1 line each) with its confidence score, and open actions get OS/YOU owners. Killed options go to Drop with reasons — a documented kill is progress, not failure.
 
 ---
 
 # Projects
 
-Projects are multi-step outcomes. Engineering projects execute exclusively through mattpocock/skills (see AI Development above) — OS tracks outcome and next action, never a parallel dev process.
+Projects are multi-step outcomes. Decisions inside projects run through Act (see Decision-Making above) — OS tracks outcome and next action, never hedging.
 
 Each project should have:
 
@@ -1465,7 +1461,7 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
 | `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
 | `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack, notion, airtable, ga | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
-| `build`, `implement`, `fix`, `spec`, `code review`, `refactor` | **Dev via mattpocock/skills** (see AI Development) | route: grill → spec/tickets → implement → review; OS logs evidence |
+| `decide`, `act on this`, `decide for me`, `which should I choose`, `force a decision` | **Decide via Act** (see Decision-Making) | OPC protocol → decision document; verdict logged, actions get owners |
 
 Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
 
