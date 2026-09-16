@@ -96,6 +96,14 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 | `report`, `full report`, `status` | **Full Report** | Scans all live sources, maps everything to OKRs, ranked attention list, open tasks with `OS`/`YOU` owners, schedule, commitments & waiting-on, evidence log, dropped/deferred, act checklist → `OS/Reviews/YYYY-MM-DD-report.md`. The one output allowed to be long. |
 | `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` / `ga` | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
 | `decide`, `act on this`, `decide for me`, `which should I choose` | **Decision routing** | OPC protocol → decision document; verdict logged, actions owned |
+| `nudge` / `waiting on` | **Nudge** | Oldest waiting-on → Act nudge-or-drop → draft or ledger drop. Never auto-sends. |
+| `prep <meeting>` | **Prep** | Purpose · participants · history · open questions · outcome · prep checklist |
+| `block` / `timebox` | **Block** | Priorities → proposed calendar events, confirmed per event |
+| `followup` | **Followup** | Draft from outcome notes + history; sending separately gated |
+| `defer` / `drop <item>` | **Defer / Drop** | Ledger-logged with reason — no silent decay |
+| `cost` / `spend` | **Cost** | Spend vs monthly cap, burn rate, cheapest lever; warns at 80% |
+| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move |
+| `stale` | **Stale** | Rot list (>14d) across all sources → Act-ready revive-or-drop feed |
 
 ---
 

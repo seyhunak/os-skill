@@ -1462,8 +1462,29 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
 | `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack, notion, airtable, ga | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
 | `decide`, `act on this`, `decide for me`, `which should I choose`, `force a decision` | **Decide via Act** (see Decision-Making) | OPC protocol → decision document; verdict logged, actions get owners |
+| `nudge`, `nudge the oldest`, `waiting on` | **Nudge** (see Lifecycle commands) | oldest waiting-on item → Act nudge-or-drop → drafted nudge or ledger drop |
+| `prep <meeting>`, `prep for <name>` | **Prep** (see Lifecycle commands) | meeting prep pack from calendar + Gmail + ledger |
+| `block`, `timebox`, `schedule it` | **Block** (see Lifecycle commands) | brief priorities → proposed calendar events, gated per event |
+| `followup`, `draft follow-up` | **Followup** (see Lifecycle commands) | drafted follow-up from outcome notes + thread history; send stays gated |
+| `defer <item>`, `drop <item>` | **Defer / Drop** (see Lifecycle commands) | ledger-logged defer/drop with reason — never silent decay |
+| `cost`, `spend`, `usage` | **Cost** (see Lifecycle commands) | Composio + model spend vs monthly cap |
+| `people <name>`, `who is <name>` | **People** (see Lifecycle commands) | person file: who, context, open threads, last touch |
+| `stale`, `what's rotting` | **Stale** (see Lifecycle commands) | everything untouched >N days → revive-or-drop feed for Act |
 
 Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
+
+## Lifecycle commands
+
+Small verbs for the hardest list operations. All are cache-first, KR-tagged, and ledger-logged.
+
+* **Nudge** — take the oldest waiting-on item (commitment owed *to* you: unanswered follow-up, silent thread, pending reply) and run it through Act: nudge-or-drop. Output: a pasted-ready nudge draft referencing the last touch + new proof since, or a ledger drop with reason. Never auto-send.
+* **Prep** — for a named meeting/person: purpose, participants, relevant history (Gmail + ledger), open questions, outstanding commitments, desired outcome, recommended preparation. See Meeting Intelligence. After the event: decisions, owners, deadlines, follow-ups.
+* **Block** — convert the brief's priorities into proposed calendar events (title, duration, placement against free blocks). Each event needs per-item confirmation before creation; creation itself is a gated write. Confirmed blocks become capacity truth.
+* **Followup** — draft (never send unapproved) the follow-up for a named thread from its outcome note + history: what was agreed, what's new since, one clear ask, guilt-free exit line for cold threads. Sending is a separately gated step.
+* **Defer / Drop** — move an item to carryover with a dated reason (defer) or kill it with cause (drop). Both append to the ledger. Silent decay — items vanishing without a verdict — is the failure mode these verbs exist to prevent.
+* **Cost** — Composio pulls × toolkits this month plus model/token spend vs the monthly cap. Output: spent, burn rate, projected overrun, cheapest lever (usually: fewer pulls, narrower queries). Set the cap once; OS warns at 80%.
+* **People** — per-person file under `OS/People/<name>.md` (created on first reference): who, role, context, open threads with ages, last touch, next move. One file per person, distilled facts only. Feeds prep packs and nudges.
+* **Stale** — cross-source rot list: Asana/Linear/Todoist items, threads, drafts untouched >14 days (threshold adjustable). Output is a revive-or-drop feed ordered by KR value, each line Act-ready. `stale` finds; `decide` kills or revives; `defer`/`drop` records.
 
 ## Vault sync rule
 
