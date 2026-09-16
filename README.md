@@ -163,6 +163,8 @@ Composio access details (verified):
 | HubSpot | Contacts, companies pipeline | Revenue pipeline evidence |
 | Todoist | All tasks, due dates, priorities | Task source, commitment capture |
 | Linear | Issues across teams (GraphQL) | Delivery evidence, engineering tracker |
+| Search Console | Sites, queries, clicks/impressions | SEO evidence, brand-demand signal |
+| Hacker News | Top stories, NO_AUTH | AI radar input, keyword-filtered |
 
 Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, LeadIQ, Calendly, SerpApi, Bugsnag (all connected; Exa absent from the 09-16 census — search is currently a gap).
 
@@ -196,6 +198,8 @@ Every scan is cache-first (pull only if today's budget for that toolkit is unspe
 - `scan hubspot` — contacts/companies totals → pipeline evidence.
 - `scan todoist` — all tasks → commitment capture.
 - `scan linear` — issues → throughput, stalled/canceled ratio.
+- `scan search_console` — query deltas → CTR/position opportunities.
+- `scan hackernews` — top-60 AI filter → radar triage, no budget needed.
 
 Output contract: findings → KR tags → open actions with `OS`/`YOU` owners. Unconnected toolkits say what *would* be scanned and what connecting unlocks — results are never faked.
 

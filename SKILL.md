@@ -140,6 +140,8 @@ Supported toolkits for this OS instance. All access goes through Composio — ne
 | HubSpot | contacts, companies pipeline | O3 pipeline evidence (contacts/conversations) |
 | Todoist | all tasks, due dates, priorities | Task source, commitment capture |
 | Linear | issues across teams (GraphQL) | O2 delivery evidence, engineering tracker |
+| Search Console | sites, search queries, clicks/impressions | O3 SEO evidence, brand-demand signal |
+| Hacker News | top stories + item detail (NO_AUTH) | AI Radar input, keyword-filtered |
 
 ## Composio access (updated 2026-09-16 — read this first)
 
@@ -189,6 +191,8 @@ Slugs below are typical — always confirm by listing available tools via `c.too
 * **HubSpot** — contacts/companies totals + detail → O3 pipeline evidence. Self/sample records don't count — first real prospect is the moment this source starts counting.
 * **Todoist** — all tasks → live task source, commitment capture. A verified-empty list is a signal, not an error.
 * **Linear** — issues via GraphQL → O2 throughput/completion evidence, engineering tracker alongside the per-repo issue tracker.
+* **Search Console** — sites list → search-analytics query (28d, `['query']`) → brand-demand signal, CTR/position opportunities → O3 SEO evidence.
+* **Hacker News** — `HACKERNEWS_GET_TOP_STORIES` → `HACKERNEWS_GET_ITEM` (`{'id':sid}`) on top 60 → AI keyword filter → radar triage (MUST/SHOULD/INTERESTING/IGNORE). NO_AUTH, no account, no pull budget.
 
 ## Write policy per toolkit (default READ ONLY)
 
@@ -224,6 +228,8 @@ Every scan is cache-first (pull only if today's budget for that toolkit is unspe
 * `scan hubspot` — contacts/companies totals → pipeline evidence, first-real-prospect watch [O3].
 * `scan todoist` — all tasks → commitment capture, task-source truth [Commitments].
 * `scan linear` — issues → throughput, stalled/canceled ratio, tracker pairing [O2].
+* `scan search_console` / `scan gsc` — query deltas per site → CTR/position opportunities, brand-demand watch [O3].
+* `scan hackernews` / `scan hn` — top-60 AI filter → radar triage, no budget needed [Radar].
 * `scan x`, `scan reddit`, `scan tavily`, `scan firecrawl` — currently unavailable (X unconnected, Reddit expired, Tavily/Firecrawl require dashboard API-key setup; Exa connected as search alternative): say what *would* be scanned and what connecting it unlocks, do not fake results.
 
 ## Notifications & background daemon
