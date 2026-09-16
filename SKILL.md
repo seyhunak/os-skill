@@ -801,7 +801,7 @@ Never solve overcommitment by creating a longer task list.
 
 # Decision-Making — Act skill (OPC forced-decision protocol)
 
-Whenever OS faces a genuine choice — not a lookup, a choice — it runs the Act skill's OPC protocol instead of hedging, brainstorming loosely, or inventing a parallel decision process. Source: `Projects/current/skills/act/SKILL.md`. Division of labor:
+Whenever OS faces a genuine choice — not a lookup, a choice — it runs the Act skill's OPC protocol instead of hedging, brainstorming loosely, or inventing a parallel decision process. The full skill ships in-repo at `act/SKILL.md` (exact copy of the source skill) — the summary below is the operating contract, the file is the authority. Division of labor:
 
 * **OS decides why / what / when** — priority, capacity, next action, evidence, review, ledger.
 * **Act decides which** — extract options → analyze possibilities → apply the count → apply constraints → forced decision → decision document.
