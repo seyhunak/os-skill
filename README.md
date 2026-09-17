@@ -6,7 +6,7 @@
 ![platform](https://img.shields.io/badge/platform-macOS_%7C_Claude_Code_%7C_OpenCode-lightgrey)
 ![skill](https://img.shields.io/badge/skill-SKILL.md_%2B_references-purple)
 
-An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Chief of Staff**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, and logs everything as evidence.
+An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Personal Operating System (OS)**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, and logs everything as evidence.
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
@@ -120,7 +120,7 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 All external access goes through **Composio** — never service-native SDKs, never pasted secrets.
 
 ```
-                 AI CHIEF OF STAFF
+                  OS
                           │
                  ┌────────▼────────┐
                  │ Reasoning Layer │

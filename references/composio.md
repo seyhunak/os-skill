@@ -26,12 +26,12 @@ Composio should provide access to external services such as:
 * Reddit
 * other supported services
 
-The AI Chief of Staff should reason over information obtained through these integrations rather than implementing service-specific integrations inside the skill.
+The OS should reason over information obtained through these integrations rather than implementing service-specific integrations inside the skill.
 
 Conceptually:
 
 ```text
-                         AI CHIEF OF STAFF
+                          OS
                                   │
                          ┌────────▼────────┐
                          │ Reasoning Layer │

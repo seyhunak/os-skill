@@ -2,7 +2,7 @@
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
-OS turns a skill-compatible coding assistant into your Chief of Staff: it reads your OKRs, inbox, calendar, code, invoices, and product data through [Composio](https://composio.dev) — then tells you what deserves attention, executes digital tasks itself, and logs everything as evidence.
+OS turns a skill-compatible coding assistant into your Personal Operating System (OS): it reads your OKRs, inbox, calendar, code, invoices, and product data through [Composio](https://composio.dev) — then tells you what deserves attention, executes digital tasks itself, and logs everything as evidence.
 
 ## Start here
 
