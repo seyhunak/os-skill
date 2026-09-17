@@ -112,6 +112,7 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 | `cost` / `spend` | **Cost** | Spend vs monthly cap, burn rate, cheapest lever; warns at 80% |
 | `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move |
 | `stale` | **Stale** | Rot list (>14d) across all sources → Act-ready revive-or-drop feed |
+| `okrs` / `generate okrs` / `new okrs` | **Generate OKRs** | Asks goals → KRs → target years → drafts `OKR/OKRs.md` → writes on approval + aligns State/baseline |
 
 ---
 
@@ -255,7 +256,7 @@ Then invoke with `OS`, `brief`, `evening`, `status`, or `overwhelmed`.
 ```bash
 ls ~/.claude/skills/os ~/.agents/skills/os 2>/dev/null
 head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.0
-ls ~/.agents/skills/os/references      # composio.md onboarding.md intelligence.md briefs.md vault.md decisions.md
+ls ~/.agents/skills/os/references      # composio.md onboarding.md intelligence.md briefs.md vault.md decisions.md okrs.md
 ```
 
 ---

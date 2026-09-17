@@ -1,7 +1,7 @@
 ---
 name: os
 version: 2.0.0
-description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
+description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
 ---
 
 # OS — Personal Operating System (v2.0.0)
@@ -21,6 +21,7 @@ Details live in `references/` — load only what the current command needs:
 | Gmail/Calendar/capacity/meetings/radar/evidence/commitments/goals/tasks | `references/intelligence.md` |
 | Morning/evening/report/weekly/monthly/review/overwhelm formats | `references/briefs.md` |
 | Vault layout, retention, ledger, sync, redaction, privacy, failures | `references/vault.md` |
+| Generate OKRs from goals → KRs → target years | `references/okrs.md` |
 | Genuine choices (nudge-or-drop, which opportunity, priorities) | `references/decisions.md` summary; authority `act/SKILL.md` (OPC, vendored) |
 
 ## Read-first (every session)
@@ -63,6 +64,7 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `cost` / `spend` | **Cost** | spend vs cap, burn rate, cheapest lever; warn at 80% |
 | `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move |
 | `stale` | **Stale** | >14d rot list → Act-ready revive-or-drop feed |
+| `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `OKR/OKRs.md` → approval → writes + aligns State/baseline |
 
 Replies stay concise (brief first, detail on request). Writes go through the autonomy gate.
 
