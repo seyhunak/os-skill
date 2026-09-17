@@ -6,8 +6,8 @@ OS turns a skill-compatible coding assistant into your Personal Operating System
 
 ## Start here
 
-- **Install:** copy [`SKILL.md`](https://github.com/seyhunak/os-skill/blob/main/SKILL.md) into `~/.claude/skills/os/` (and/or `~/.agents/skills/os/`), then say `OS`, `brief`, or `evening`.
-- **Commands:** `brief` · `evening` · `status`/`report` · `scan gmail|calendar|zoho|github|supabase|slack` · `log`/`sync` · `overwhelmed` · `week ahead` · `build|implement|fix|spec|review`.
+- **Install:** copy [`SKILL.md`](https://github.com/seyhunak/os-skill/blob/main/SKILL.md) + [`references/`](https://github.com/seyhunak/os-skill/tree/main/references) + [`act/`](https://github.com/seyhunak/os-skill/tree/main/act) into `~/.claude/skills/os/` (and/or `~/.agents/skills/os/`), then say `OS`, `brief`, or `evening`.
+- **Commands:** `brief` · `evening` · `status`/`report` · `scan <toolkit>` · `log`/`sync` · `overwhelmed` · `week ahead` · `decide` · `okrs`.
 - **Full guide:** the [README](https://github.com/seyhunak/os-skill#readme) — install, Composio v3 setup, vault layout, autonomy levels, sync flow, FAQ.
 - **License:** [MIT](https://github.com/seyhunak/os-skill/blob/main/LICENSE.md).
 

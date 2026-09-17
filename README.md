@@ -11,7 +11,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
 - 📖 **Docs site:** `https://seyhunak.github.io/os-skill/` *(GitHub Pages — see [Docs](#docs-website-github-pages))*
-- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions) + [`act/`](./act) (vendored OPC decision skill)
+- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions · okrs) + [`act/`](./act) (vendored OPC decision skill)
 - 🧾 **License:** [MIT](./LICENSE.md)
 - 🗒️ **Changelog:** see [v2.0.0](#changelog) below
 
