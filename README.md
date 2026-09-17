@@ -1,12 +1,19 @@
 # OS
 
+![version](https://img.shields.io/badge/version-2.0.0-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
+![composio](https://img.shields.io/badge/composio-v3_API-orange)
+![platform](https://img.shields.io/badge/platform-macOS_%7C_Claude_Code_%7C_OpenCode-lightgrey)
+![skill](https://img.shields.io/badge/skill-SKILL.md_%2B_references-purple)
+
 An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Chief of Staff**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, and logs everything as evidence.
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
 - 📖 **Docs site:** `https://seyhunak.github.io/os-skill/` *(GitHub Pages — see [Docs](#docs-website-github-pages))*
-- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (1,819 lines — the file your agent actually loads)
+- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions) + [`act/`](./act) (vendored OPC decision skill)
 - 🧾 **License:** [MIT](./LICENSE.md)
+- 🗒️ **Changelog:** see [v2.0.0](#changelog) below
 
 ---
 
@@ -26,6 +33,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 - [Autonomy levels](#autonomy-levels)
 - [A day with OS (example)](#a-day-with-os-example)
 - [Syncing this repo](#syncing-this-repo)
+- [Changelog](#changelog)
 - [Docs website (GitHub Pages)](#docs-website-github-pages)
 - [FAQ](#faq)
 - [Roadmap](#roadmap)
@@ -224,20 +232,20 @@ On macOS, OS notifies via Notification Center (`osascript`, no integration neede
 
 ## Installation
 
-The skill is one file. The containing folder **must** be named `os`.
+The skill is a folder. The containing folder **must** be named `os`, and `references/` + `act/` must ship with `SKILL.md` (the router points at them).
 
 **Claude Code:**
 
 ```bash
 mkdir -p ~/.claude/skills/os
-cp SKILL.md ~/.claude/skills/os/SKILL.md
+cp -r SKILL.md references act ~/.claude/skills/os/
 ```
 
 **OpenCode / generic agents:**
 
 ```bash
 mkdir -p ~/.agents/skills/os
-cp SKILL.md ~/.agents/skills/os/SKILL.md
+cp -r SKILL.md references act ~/.agents/skills/os/
 ```
 
 Then invoke with `OS`, `brief`, `evening`, `status`, or `overwhelmed`.
@@ -246,7 +254,8 @@ Then invoke with `OS`, `brief`, `evening`, `status`, or `overwhelmed`.
 
 ```bash
 ls ~/.claude/skills/os ~/.agents/skills/os 2>/dev/null
-head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os
+head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.0
+ls ~/.agents/skills/os/references      # composio.md onboarding.md intelligence.md briefs.md vault.md decisions.md
 ```
 
 ---
@@ -348,12 +357,26 @@ Source of truth for day-to-day edits is the installed skill. To publish:
 
 ```bash
 cp ~/.agents/skills/os/SKILL.md ./SKILL.md   # or from ~/.claude/skills/os/
-git add SKILL.md README.md docs
+cp -r ~/.agents/skills/os/references ./references
+git add SKILL.md references README.md docs act
 git commit -m "os: <what changed>"
 git push origin main
 ```
 
-`SKILL.md` here is an exact copy of the installed skill — check with `diff` before pushing.
+`SKILL.md` + `references/` here mirror the installed skill — check with `diff -r` before pushing.
+
+---
+
+## Changelog
+
+### v2.0.0 (2026-09-17)
+- Slim router: `SKILL.md` 1,895 → ~120 lines; details moved to `references/` (progressive disclosure, lower token cost).
+- Fixed duplicate `Weekly Planning Output` header; merged 4 overlapping onboarding sections into one flow.
+- Synced registry with 2026-09-17 census (123 accounts): Exa ACTIVE, Search Console/HN/Asana/HubSpot/Todoist/Linear/Notion/Airtable/GA live; Tavily/Firecrawl/X unconnected; Reddit expired.
+- Composio: pagination via `next_cursor` (default page 50), multi-account pinning (Gmail ×3, Calendar ×3), Asana no-prefix + Linear GraphQL proxy lessons, onboarding/reconnect pull-budget exception.
+- Added redaction rule (meeting links/IDs/passcodes never in vault), `OKR/OKRs.md` primacy + numbering-drift rule, pointer to `OS/Commands.md` as live runbook.
+- Tightened trigger description (no longer fires on pure dev tasks).
+- New: `references/decisions.md` summary of vendored Act OPC protocol.
 
 ---
 
@@ -411,7 +434,7 @@ Any agent that loads `SKILL.md`-style skills: Claude Code (`~/.claude/skills/os/
 
 ## Contributing
 
-Small, reviewable PRs. Keep `SKILL.md` an exact copy of the working installed skill; put guides and site changes in `README.md`/`docs/`. Never commit secrets, tokens, or private vault content.
+Small, reviewable PRs. Keep `SKILL.md` + `references/` exact mirrors of the working installed skill; put guides and site changes in `README.md`/`docs/`. Never commit secrets, tokens, or private vault content.
 
 ---
 

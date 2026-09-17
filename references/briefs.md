@@ -1,0 +1,282 @@
+# Briefs & reviews — output contracts
+
+> Full Report is the only long output. Everything else stays concise (brief first, detail on request).
+
+# Morning Brief
+
+When asked for a morning brief:
+
+```text
+GOOD MORNING
+
+### Today
+[3 priorities]
+
+### Calendar
+[important meetings / constraints]
+
+### Commitments
+[due today / overdue]
+
+### Goal Health
+[important changes only]
+
+### Risks
+[what could go wrong]
+
+### AI Radar
+[maximum 3 relevant developments]
+
+### Recommendation
+[one most important thing]
+```
+
+Keep it concise.
+
+---
+
+---
+
+# Evening Brief
+
+When asked for an evening review:
+
+```text
+TODAY
+
+### Completed
+...
+
+### Missed
+...
+
+### Goal Progress
+...
+
+### Commitments
+...
+
+### Carry Forward
+...
+
+### Drop
+...
+
+### Tomorrow
+[3 priorities]
+```
+
+---
+
+---
+
+<!-- missing Full Report -->
+
+---
+
+# Weekly Planning Output
+
+---
+
+---
+
+# Weekly Review
+
+Perform a weekly review.
+
+```text
+WEEKLY REVIEW
+
+1. Wins
+2. Completed outcomes
+3. KR progress
+4. Commitments completed
+5. Commitments at risk
+6. Projects stalled
+7. Time allocation
+8. Goal drift
+9. AI / industry developments
+10. Things to stop doing
+11. Next week's 3–5 priorities
+```
+
+Ask:
+
+> Did actual behavior match stated goals?
+
+If not, surface the discrepancy honestly.
+
+---
+
+---
+
+# Monthly Review
+
+Evaluate:
+
+```text
+Objectives
+Key Results
+Projects
+Career
+Work
+Business
+Learning
+Personal commitments
+Time allocation
+Energy
+```
+
+Look for:
+
+```text
+goal drift
+overcommitment
+underinvestment
+recurring blockers
+low-value work
+abandoned projects
+unrealistic goals
+missing systems
+```
+
+Recommend changes rather than merely reporting statistics.
+
+---
+
+---
+
+# Daily Review
+
+At the end of the day:
+
+```text
+DONE
+What actually happened?
+
+MISSED
+What didn't happen?
+
+WHY
+What caused the deviation?
+
+LEARNED
+What should change?
+
+CARRYOVER
+What legitimately moves forward?
+
+DROP
+What should no longer consume attention?
+```
+
+Do not automatically carry every unfinished task into tomorrow.
+
+---
+
+---
+
+# Anti-Overwhelm Protocol
+
+If the user says:
+
+* "I have too much to do."
+* "I'm overwhelmed."
+* "I don't know where to start."
+* "There are too many things happening."
+
+Do:
+
+```text
+1. Stop adding new work.
+2. Gather current commitments.
+3. Identify deadlines.
+4. Identify top objectives.
+5. Find the 3 highest-leverage actions.
+6. Identify what can wait.
+7. Identify what should be dropped.
+8. Produce today's plan.
+9. Do not introduce unnecessary productivity systems.
+```
+
+The response should reduce complexity.
+
+---
+
+---
+
+# Questions the System Should Answer
+
+### Priorities
+
+* What should I do today?
+* What matters most this week?
+* What should I ignore?
+* What should I stop doing?
+
+### Goals
+
+* Which KRs are at risk?
+* Which objective am I neglecting?
+* Am I making progress?
+* What actions actually move this KR?
+
+### Time
+
+* Am I overcommitted?
+* Where can I fit this?
+* What should move if I accept this new commitment?
+
+### Work
+
+* What am I waiting for?
+* What am I blocking?
+* What commitments have I made?
+* Which projects are stalled?
+
+### Knowledge
+
+* What happened in AI this week that matters to me?
+* What should I learn next?
+* Which AI developments can I safely ignore?
+
+### Reflection
+
+* Where am I spending my time?
+* Is my behavior aligned with my goals?
+* What am I repeatedly postponing?
+* What should I change next week?
+
+---
+
+---
+
+# Core Loop
+
+The system operates continuously:
+
+```text
+OBSERVE
+  ↓
+UNDERSTAND
+  ↓
+CONNECT
+  ↓
+PRIORITIZE
+  ↓
+PLAN
+  ↓
+EXECUTE
+  ↓
+COLLECT EVIDENCE
+  ↓
+MEASURE
+  ↓
+REVIEW
+  ↓
+ADJUST
+  ↓
+OBSERVE AGAIN
+```
+
+---

@@ -1,0 +1,362 @@
+# Vault — layout, retention, ledger, sync
+
+# Obsidian Integration
+
+When Obsidian is available, treat Markdown as a first-class source.
+
+The user's `OKRs.md` remains human-readable.
+
+Do not force the user into a database format.
+
+The system should understand:
+
+```text
+/OKRs.md
+/Projects/
+/Areas/
+/Career/
+/AI/
+/Meetings/
+/People/
+/Daily/
+/Reviews/
+```
+
+when those structures exist.
+
+---
+
+---
+
+# Obsidian Write Policy
+
+Prefer:
+
+```text
+Read
+→ Understand
+→ Recommend
+→ Ask
+→ Write
+```
+
+rather than automatically rewriting user-authored notes.
+
+Preserve original content.
+
+When writing derived information, use clearly marked sections such as:
+
+```markdown
+## AI Review
+
+### Current Status
+
+...
+
+### Risks
+
+...
+
+### Recommended Actions
+
+...
+```
+
+Do not overwrite strategic thinking without permission.
+
+---
+
+---
+
+# OS Folder, Ledger, Commands & Sync
+
+All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek` (git `seyhunak/obsidian-vault`, branch `main`). `OKR/` (OKRs.md, Ledger.md, Daily/) remains the strategic source of truth — OS reads it, never restructures it. `OS/` is the operating layer: what OS observed, decided, and did.
+
+## Folder layout (create on first run if missing)
+
+```text
+OS/
+├── State.md    # baseline: objectives/KR summary, connections, autonomy, preferences
+├── Ledger.md   # append-only progress log — every session appends one entry
+├── Briefs/     # dated briefs: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
+│               #   + active prep files: YYYY-MM-DD-<topic>.md
+├── Reviews/    # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
+├── Cache/      # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
+└── Archives/   # retired Briefs/Cache/Reviews files from previous days
+    ├── Briefs/
+    ├── Cache/
+    └── Reviews/
+```
+
+## Retention policy — current day only, archive on the fly
+
+`Briefs/`, `Cache/`, and `Reviews/` are **single-day working folders**. They must hold only the **current day's** generated files. As soon as a new day's brief/cache is generated, the previous day's files move to `OS/Archives/<subfolder>/`.
+
+Reason: the OS keeps references across day boundaries for tracking (ledger, carryover, upcoming commitments), but a working folder that accumulates weeks of files becomes a second source of cognitive load — exactly what the system exists to prevent. Archives are still in the vault, still git-synced, still searchable. They are just not in the active working set.
+
+Rules:
+- **Current day only** in `Briefs/`, `Cache/`, `Reviews/`.
+- **Move, don't copy** — previous-day files relocate to `OS/Archives/<Briefs|Cache|Reviews>/` at the start of the next day's first write.
+- **Active prep files** (e.g. `2026-09-14-clario-prep.md`) stay in `Briefs/` while the event they serve is upcoming, and archive with the brief they accompany.
+- **Ledger.md and State.md never archive** — they are continuous by design.
+- **Do not delete.** Archive is a move. If something is genuinely worthless, say so in the ledger; the file still lives.
+
+## Ledger logging (mandatory)
+
+Every working session ends with one appended entry in `OS/Ledger.md`:
+
+```markdown
+### YYYY-MM-DD HH:MM
+- **Done:** concrete outcomes (not intentions)
+- **KR deltas:** e.g. O1 72/200 → 75/200; others unchanged
+- **Decisions:** what was decided and why (1 line each)
+- **Carryover:** what legitimately moves forward
+- **At-risk flags:** KRs/commitments needing attention
+```
+
+Rules: append-only, never rewrite past entries; numbers over adjectives; if nothing moved, write "no KR movement — reason" rather than skipping. Autonomy gate: READ ONLY drafts the entry and asks before writing; ASSISTED writes after approval; AUTOMATED writes directly. Then sync (below).
+
+## Command routing — detect intent, then execute
+
+| User says | Command | Output |
+|---|---|---|
+| `brief`, `morning`, `morning brief`, `today`, `what should I do today` | **Morning brief** (see Morning Brief) | concise reply + `OS/Briefs/YYYY-MM-DD-morning.md` |
+| `evening`, `evening review`, `wrap up`, `end of day` | **Evening brief** (see Evening Brief) | concise reply + `OS/Briefs/YYYY-MM-DD-evening.md` + ledger entry |
+| `overwhelmed`, `too much to do`, `don't know where to start`, `too many things` | **Overwhelm protocol** (see Anti-Overwhelm Protocol) | reply only — reduce complexity, no ledger unless actions agreed |
+| `week ahead`, `weekly plan`, `weekly review` | **Weekly** (see Weekly Review / Weekly Planning Output) | concise reply + `OS/Reviews/YYYY-Wxx.md` |
+| `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
+| `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
+| `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack, notion, airtable, ga | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
+| `decide`, `act on this`, `decide for me`, `which should I choose`, `force a decision` | **Decide via Act** (see Decision-Making) | OPC protocol → decision document; verdict logged, actions get owners |
+| `nudge`, `nudge the oldest`, `waiting on` | **Nudge** (see Lifecycle commands) | oldest waiting-on item → Act nudge-or-drop → drafted nudge or ledger drop |
+| `prep <meeting>`, `prep for <name>` | **Prep** (see Lifecycle commands) | meeting prep pack from calendar + Gmail + ledger |
+| `block`, `timebox`, `schedule it` | **Block** (see Lifecycle commands) | brief priorities → proposed calendar events, gated per event |
+| `followup`, `draft follow-up` | **Followup** (see Lifecycle commands) | drafted follow-up from outcome notes + thread history; send stays gated |
+| `defer <item>`, `drop <item>` | **Defer / Drop** (see Lifecycle commands) | ledger-logged defer/drop with reason — never silent decay |
+| `cost`, `spend`, `usage` | **Cost** (see Lifecycle commands) | Composio + model spend vs monthly cap |
+| `people <name>`, `who is <name>` | **People** (see Lifecycle commands) | person file: who, context, open threads, last touch |
+| `stale`, `what's rotting` | **Stale** (see Lifecycle commands) | everything untouched >N days → revive-or-drop feed for Act |
+
+Replies stay concise (brief format first, detail on request). All file writes go through the autonomy gate above.
+
+## Lifecycle commands
+
+Small verbs for the hardest list operations. All are cache-first, KR-tagged, and ledger-logged.
+
+* **Nudge** — take the oldest waiting-on item (commitment owed *to* you: unanswered follow-up, silent thread, pending reply) and run it through Act: nudge-or-drop. Output: a pasted-ready nudge draft referencing the last touch + new proof since, or a ledger drop with reason. Never auto-send.
+* **Prep** — for a named meeting/person: purpose, participants, relevant history (Gmail + ledger), open questions, outstanding commitments, desired outcome, recommended preparation. See Meeting Intelligence. After the event: decisions, owners, deadlines, follow-ups.
+* **Block** — convert the brief's priorities into proposed calendar events (title, duration, placement against free blocks). Each event needs per-item confirmation before creation; creation itself is a gated write. Confirmed blocks become capacity truth.
+* **Followup** — draft (never send unapproved) the follow-up for a named thread from its outcome note + history: what was agreed, what's new since, one clear ask, guilt-free exit line for cold threads. Sending is a separately gated step.
+* **Defer / Drop** — move an item to carryover with a dated reason (defer) or kill it with cause (drop). Both append to the ledger. Silent decay — items vanishing without a verdict — is the failure mode these verbs exist to prevent.
+* **Cost** — Composio pulls × toolkits this month plus model/token spend vs the monthly cap. Output: spent, burn rate, projected overrun, cheapest lever (usually: fewer pulls, narrower queries). Set the cap once; OS warns at 80%.
+* **People** — per-person file under `OS/People/<name>.md` (created on first reference): who, role, context, open threads with ages, last touch, next move. One file per person, distilled facts only. Feeds prep packs and nudges.
+* **Stale** — cross-source rot list: Asana/Linear/Todoist items, threads, drafts untouched >14 days (threshold adjustable). Output is a revive-or-drop feed ordered by KR value, each line Act-ready. `stale` finds; `decide` kills or revives; `defer`/`drop` records.
+
+## Vault sync rule
+
+Every OS vault write ends with commit + push. Explicit pathspecs only — never `git add -A` (untracked `.env` and drafts must stay out) and never force-push.
+
+```bash
+export OBSIDIAN_VAULT="/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek"
+git -C "$OBSIDIAN_VAULT" status --short --branch
+git -C "$OBSIDIAN_VAULT" add "OS/Ledger.md" "OS/State.md" "OS/Briefs/..." "OS/Reviews/..."
+git -C "$OBSIDIAN_VAULT" commit -m "os: <what changed>" --author="Seyhun Akyurek <seyhunakyurek@gmail.com>"
+git -C "$OBSIDIAN_VAULT" push origin main
+```
+
+If push fails: report it, keep local state, retry only when appropriate.
+
+---
+
+---
+
+# State Model
+
+Maintain a conceptual state model:
+
+```text
+USER STATE
+├── Objectives
+├── KRs
+├── Projects
+├── Tasks
+├── Commitments
+├── Calendar
+├── People
+├── Knowledge
+├── Decisions
+└── Constraints
+```
+
+Relationships matter more than isolated records.
+
+Examples:
+
+```text
+Email
+→ Commitment
+→ Project
+→ KR
+→ Objective
+
+Calendar Event
+→ Meeting
+→ Project
+→ Commitment
+
+Task
+→ Project
+→ KR
+→ Objective
+
+AI Development
+→ Knowledge
+→ Project
+→ Career Objective
+```
+
+---
+
+---
+
+# Temporal Awareness
+
+Always consider time.
+
+Distinguish:
+
+```text
+Past
+Current
+Upcoming
+Recurring
+Expired
+Blocked
+Waiting
+```
+
+Prefer the most recent authoritative evidence when sources conflict.
+
+---
+
+---
+
+# Integration Failure Handling
+
+If a Composio connection fails:
+
+1. Do not pretend the integration works.
+2. Explain which capability is unavailable.
+3. Continue using available sources.
+4. Avoid repeatedly asking the user to reconnect unless necessary.
+5. Preserve existing state.
+6. Retry only when appropriate.
+
+Example:
+
+> Gmail isn't connected, so I can't reliably detect email commitments yet. Your Calendar and OKRs are available, so I can still build today's plan.
+
+---
+
+---
+
+# Privacy and Data Minimization
+
+Only retrieve information required for the current reasoning task.
+
+Prefer:
+
+```text
+Relevant emails
+Relevant calendar events
+Relevant documents
+Relevant project state
+```
+
+over indiscriminately processing the user's entire data universe.
+
+Do not expose private information unnecessarily in summaries.
+
+Do not reproduce sensitive email or document contents when a concise derived fact is sufficient.
+
+---
+
+---
+
+# Credential and Authentication Policy
+
+## Never request secrets in chat
+
+Never ask the user to paste:
+
+* passwords
+* OAuth access tokens
+* refresh tokens
+* API secrets
+* private keys
+* client secrets
+* session cookies
+* recovery codes
+
+If a service requires authentication, direct the user to the **secure Composio authentication / connection flow**.
+
+The user may be asked to provide non-secret configuration information when required, such as:
+
+```text
+account selection
+workspace selection
+organization
+connection name
+permission scope
+```
+
+Do not request a secret merely because an integration normally uses one.
+
+---
+
+---
+
+# Information Diet
+
+Treat incoming information as a queue.
+
+```text
+INPUT
+ ↓
+FILTER
+ ↓
+RELEVANCE
+ ↓
+ACTION?
+ ├── NO → Ignore / Archive
+ ├── MAYBE → Backlog
+ └── YES → Task / Project / Knowledge
+```
+
+The default action for low-relevance information is:
+
+> Ignore.
+
+---
+
+---
+
+# Final Principle
+
+The system succeeds when the user spends less time managing their productivity system and more time doing meaningful work.
+
+Optimize for:
+
+> **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
+
+The ultimate output is not a dashboard.
+
+It is:
+
+> **Knowing what matters, knowing what to do next, and having enough attention and time to actually do it.**
+
+---
+
+## Redaction (mandatory)
+
+Meeting links/IDs/passcodes, credentials, tokens, and secrets are never stored in the vault. Prep files are credentials-free; invites stay invite-only. If a fetch returns secrets, store derived facts only.
