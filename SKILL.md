@@ -1,7 +1,7 @@
 ---
 name: os
 version: 2.0.0
-description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
+description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, delegate, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
 ---
 
 # OS — Personal Operating System (v2.0.0)
@@ -51,7 +51,7 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `brief`, `morning`, `today`, `what should I do today` | **Morning brief** (`references/briefs.md`) | 3 priorities + calendar + commitments + goal-health deltas + risks + radar ≤3 + 1 recommendation → `OS/Briefs/YYYY-MM-DD-morning.md` |
 | `evening`, `wrap up`, `end of day` | **Evening brief** | completed/missed/why/learned/carryover/drop/tomorrow's 3 → `OS/Briefs/YYYY-MM-DD-evening.md` + ledger |
 | `overwhelmed`, `too much to do`, `don't know where to start` | **Overwhelm protocol** | 3 highest-leverage actions + wait + drop. Reply only. |
-| `week ahead`, `weekly plan/review` | **Weekly** | focus + outcomes + commitments + at-risk + stop/defer → `OS/Reviews/YYYY-Wxx.md` |
+| `week ahead`, `weekly plan/review` | **Weekly** | focus + outcomes + commitments + at-risk + stop/defer + horizon check → `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `sync`, `update os` | **Log & sync** | ledger entry + vault commit/push |
 | `report`, `full report`, `status` | **Full Report** | all live sources → KR-mapped page → `OS/Reviews/YYYY-MM-DD-report.md`. Only long output allowed. |
 | `scan <toolkit>` | **Toolkit scan** | cache-first → KR-tagged findings + actions |
@@ -60,9 +60,10 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `prep <meeting>` | **Prep** | purpose · participants · history · questions · outcome · checklist |
 | `block` / `timebox` | **Block** | priorities → proposed calendar events, confirmed per event |
 | `followup` | **Followup** | draft from outcome + history; send separately gated |
+| `delegate <outcome> to <name>` | **Delegate** | outcome + constraints + owner + verification date → drafted handoff, gated; logged to ledger |
 | `defer` / `drop <item>` | **Defer / Drop** | ledger-logged with reason, never silent |
 | `cost` / `spend` | **Cost** | spend vs cap, burn rate, cheapest lever; warn at 80% |
-| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move |
+| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move + capability read |
 | `stale` | **Stale** | >14d rot list → Act-ready revive-or-drop feed |
 | `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `OKR/OKRs.md` → approval → writes + aligns State/baseline |
 

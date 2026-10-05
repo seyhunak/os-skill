@@ -76,6 +76,8 @@ TODAY
 
 # Weekly Planning Output
 
+Standing horizon check (persona: long-term direction → this week): the 5–10yr direction lives as 3 lines in `OS/Persona.md` (or the OKR north stars until written there). Every weekly plan answers: *does this week's 3–5 serve that direction?* A week that doesn't is replanned or explicitly logged as a maintenance week with reason — never silently off-course.
+
 ---
 
 ---
@@ -98,6 +100,7 @@ WEEKLY REVIEW
 9. AI / industry developments
 10. Things to stop doing
 11. Next week's 3–5 priorities
+12. Horizon check — does next week's 3–5 serve the 5–10yr direction (`OS/Persona.md`)?
 ```
 
 Ask:
