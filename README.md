@@ -1,4 +1,4 @@
-# OS
+# OS — Personal Operating System
 
 ![version](https://img.shields.io/badge/version-2.0.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
@@ -6,22 +6,26 @@
 ![platform](https://img.shields.io/badge/platform-macOS_%7C_Claude_Code_%7C_OpenCode-lightgrey)
 ![skill](https://img.shields.io/badge/skill-SKILL.md_%2B_references-purple)
 
-An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Personal Operating System (OS)**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, and logs everything as evidence.
+An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or any skill-compatible agent) into your **Personal Operating System**: it connects your goals, communications, time, and work evidence — then tells you what deserves attention, executes digital tasks, delegates with clarity, and logs everything as evidence.
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
 - 📖 **Docs site:** `https://seyhunak.github.io/os-skill/` *(GitHub Pages — see [Docs](#docs-website-github-pages))*
-- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions · okrs) + [`act/`](./act) (vendored OPC decision skill)
+- 🧭 **Operating persona:** [`references/Persona.md`](./references/Persona.md) — who the operator is becoming; every brief, review, and recommendation is guided through it
+- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions · okrs + live vault-state mirror) + [`act/`](./act) (vendored OPC decision skill)
 - 🧾 **License:** [MIT](./LICENSE.md)
-- 🗒️ **Changelog:** see [v2.0.0](#changelog) below
+- 🗒️ **Changelog:** see [Changelog](#changelog) below
 
 ---
 
 ## Table of contents
 
 - [Why OS exists](#why-os-exists)
+- [Persona: who you are becoming](#persona-who-you-are-becoming)
 - [How it works](#how-it-works)
 - [Commands](#commands)
+- [Delegate without micromanaging](#delegate-without-micromanaging)
+- [Weekly horizon check](#weekly-horizon-check)
 - [Architecture & integrations](#architecture--integrations)
 - [Toolkit registry](#toolkit-registry)
 - [Daily pull budget & caching](#daily-pull-budget--caching)
@@ -30,6 +34,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 - [Installation](#installation)
 - [Composio setup](#composio-setup)
 - [Obsidian vault layout](#obsidian-vault-layout)
+- [Live vault-state mirror](#live-vault-state-mirror)
 - [Autonomy levels](#autonomy-levels)
 - [A day with OS (example)](#a-day-with-os-example)
 - [Syncing this repo](#syncing-this-repo)
@@ -60,9 +65,32 @@ Concretely, OS helps you:
 2. **Connect** daily activity to strategic goals (every finding maps to an OKR — or is an explicit drop candidate).
 3. **Detect** commitments, deadlines, risks, and forgotten obligations before they bite.
 4. **Decide** what deserves attention now (ranked by importance × urgency × deviation × consequence).
-5. **Execute** digital work itself via integrations, and delegate physical-world work to you with a log-back loop.
+5. **Execute** digital work itself via integrations, delegate physical-world work to you with a log-back loop — and hand outcomes to other people with a verification loop.
 6. **Prove** progress with evidence (tool outputs and numbers), never activity theater.
-7. **Review** daily and weekly, then adjust — so drift gets caught in days, not quarters.
+7. **Review** daily and weekly against a long-term horizon, then adjust — so drift gets caught in days, not quarters.
+
+---
+
+## Persona: who you are becoming
+
+OS doesn't just track tasks — it guides you toward the operator you want to be. That direction lives in one file, in your words, read every session:
+
+**`OS/Persona.md`** (mirrored here as [`references/Persona.md`](./references/Persona.md)):
+
+> Think deeply. Choose carefully. Move quickly. Build technically credible solutions. Give capable people autonomy. Maintain high standards. Focus time on the highest-leverage problems. Learn continuously. Build systems that scale beyond you.
+
+The full brief covers 23 traits — first principles, high-leverage problems, long-term direction translated into this week's actions, technical credibility, product closeness, reversible-fast / irreversible-careful, "done" vs production-good, exceptional people, autonomy with clarity, directness, leverage over effort, continuous reallocation of attention, outcomes over activity, ambition grounded in shipped reality — plus the leadership balance (technical depth · strategic judgment · product understanding · execution speed · talent/delegation · clear communication · high standards · long-term thinking).
+
+How OS applies it (derived guidance, not user text):
+
+- **Priorities** are leverage-ranked, max 3, each KR-mapped or an explicit drop candidate.
+- **Misses** are named with numbers and reasons — ideas challenged, never the person.
+- **Reversible** steps run fast; **irreversible** ones stay gated. Never blurred.
+- **Lists that never shrink are fiction** — `defer`/`drop` are first-class verbs, and a 3-day-uncarried item gets a verdict, not a bigger counter.
+- **Wrong fast** — stale reads are corrected openly when live pulls contradict them.
+- Intensity is never imitated for its own sake. The thing being built is ambition + rigor + leverage + autonomy + relentless focus on important outcomes.
+
+The trait list is user canon — OS reads it, never restructures it. The 5–10yr direction lines (which the [weekly horizon check](#weekly-horizon-check) reads) live there too.
 
 ---
 
@@ -77,14 +105,14 @@ OBSERVE → UNDERSTAND → CONNECT → PRIORITIZE → PLAN
 
 | Phase | What happens |
 |---|---|
-| **Observe** | Reads Obsidian OKRs/state, Gmail, Calendar, GitHub, Zoho Invoice, Slack, Supabase via [Composio](https://composio.dev) (v3 API). At most **one live pull per toolkit per day**; everything else reads the vault cache. |
+| **Observe** | Reads OKRs, persona, state, then Gmail, Calendar, GitHub, Zoho Invoice, Slack, Supabase via [Composio](https://composio.dev) (v3 API). At most **one live pull per toolkit per day**; everything else reads the vault cache. |
 | **Understand** | Classifies mail (action / waiting-on-you / waiting-on-other / info / newsletter / low-value / no-action), extracts commitments, deadlines, owners, and evidence. Calendar becomes the capacity model (meetings vs. execution time). |
 | **Connect** | Every finding maps to one of your OKRs (`[O1]`…`[O7]`). Anything serving no KR is labeled `[UNALIGNED — drop/defer candidate]` instead of becoming a task. |
-| **Prioritize** | Attention ≈ strategic importance × urgency × deviation from target × dependency impact × consequence of delay × confidence. Output: **max 3 daily priorities**. |
+| **Prioritize** | Attention ≈ strategic importance × urgency × deviation from target × dependency impact × consequence of delay × confidence. Output: **max 3 daily priorities**, leverage-ranked through the persona. |
 | **Plan** | Anchors tasks to real calendar blocks; surfaces overcommitment with tradeoffs (move / reduce scope / delegate / defer / cancel / renegotiate). Never solves overload with a longer list. |
-| **Execute** | *Digital* tasks (fetch, search, list, query) run immediately through Composio. *Physical* tasks (train, study, calls, travel) are delegated to you precisely — verb + object + outcome + duration — and only count when you log back. |
+| **Execute** | *Digital* tasks (fetch, search, list, query) run immediately through Composio. *Physical* tasks (train, study, calls, travel) are delegated to you precisely — verb + object + outcome + duration — and only count when you log back. Outcomes owned by *others* go through [`delegate`](#delegate-without-micromanaging) with a verification date. |
 | **Log** | Every session appends one entry to `OS/Ledger.md` (done · KR deltas · decisions · carryover · at-risk flags) and syncs the vault via explicit-pathspec commit + push. Numbers over adjectives; unknown stays unknown. |
-| **Review** | Morning brief, evening brief, weekly review, monthly review, and on-demand full reports. Behavior-vs-goals drift is surfaced honestly. |
+| **Review** | Morning brief, evening brief, weekly review with [horizon check](#weekly-horizon-check), monthly review, and on-demand full reports. Behavior-vs-goals drift is surfaced honestly. |
 
 Decisions are never improvised or hedged: every genuine choice runs the Act skill's OPC protocol (options → possibilities → count → constraints → forced decision → decision document). OS decides **why / what / when**; Act decides **which**. Verdicts return to OS as ledger decisions with confidence scores and owned actions.
 
@@ -99,20 +127,44 @@ Invoke the skill (`OS`), then say any of these. Replies stay concise (brief firs
 | `brief`, `morning`, `morning brief`, `today`, `what should I do today` | **Morning brief** | 3 priorities · calendar constraints · commitments due/overdue · goal-health changes · risks · AI radar (max 3) · one recommendation → `OS/Briefs/YYYY-MM-DD-morning.md` |
 | `evening`, `evening review`, `wrap up`, `end of day` | **Evening brief** | Completed / missed / why / learned / carryover / drop / tomorrow's 3 → `OS/Briefs/YYYY-MM-DD-evening.md` + ledger entry |
 | `overwhelmed`, `too much to do`, `don't know where to start` | **Overwhelm protocol** | Stops new work; surfaces 3 highest-leverage actions + what can wait + what to drop. Reply only. |
-| `week ahead`, `weekly plan`, `weekly review` | **Weekly** | Strategic focus · top outcomes · commitments · at-risk items · calendar constraints · stop/defer list → `OS/Reviews/YYYY-Wxx.md` |
+| `week ahead`, `weekly plan`, `weekly review` | **Weekly** | Strategic focus · top outcomes · commitments · at-risk items · calendar constraints · stop/defer list · **horizon check** → `OS/Reviews/YYYY-Wxx.md` |
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | Appends ledger entry + commits + pushes the vault |
 | `report`, `full report`, `status` | **Full Report** | Scans all live sources, maps everything to OKRs, ranked attention list, open tasks with `OS`/`YOU` owners, schedule, commitments & waiting-on, evidence log, dropped/deferred, act checklist → `OS/Reviews/YYYY-MM-DD-report.md`. The one output allowed to be long. |
-| `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` / `ga` | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
+| `scan gmail` / `calendar` / `zoho` / `github` / `supabase` / `slack` / `ga` (+ asana, hubspot, todoist, linear, search_console, hackernews) | **Toolkit scan** | Cache-first read → KR-tagged findings → concrete actions. Never a raw dump. |
 | `decide`, `act on this`, `decide for me`, `which should I choose` | **Decision routing** | OPC protocol → decision document; verdict logged, actions owned |
+| `delegate <outcome> to <name>` | **Delegate** | Drafted handoff (outcome + constraints + non-goals + verification date), gated before sending, logged — see below |
 | `nudge` / `waiting on` | **Nudge** | Oldest waiting-on → Act nudge-or-drop → draft or ledger drop. Never auto-sends. |
 | `prep <meeting>` | **Prep** | Purpose · participants · history · open questions · outcome · prep checklist |
 | `block` / `timebox` | **Block** | Priorities → proposed calendar events, confirmed per event |
 | `followup` | **Followup** | Draft from outcome notes + history; sending separately gated |
 | `defer` / `drop <item>` | **Defer / Drop** | Ledger-logged with reason — no silent decay |
 | `cost` / `spend` | **Cost** | Spend vs monthly cap, burn rate, cheapest lever; warns at 80% |
-| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move |
+| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move + **capability read** (capability · curiosity · ownership · integrity, one evidence line each) |
 | `stale` | **Stale** | Rot list (>14d) across all sources → Act-ready revive-or-drop feed |
 | `okrs` / `generate okrs` / `new okrs` | **Generate OKRs** | Asks goals → KRs → target years → drafts `OKR/OKRs.md` → writes on approval + aligns State/baseline |
+
+---
+
+## Delegate without micromanaging
+
+`delegate <outcome> to <name>` hands an outcome to a capable person and gets out of the way:
+
+1. **Draft** — what "done" looks like, hard constraints, explicit non-goals, one check-in date. Gated before it goes anywhere.
+2. **Log** — the handoff lands in the ledger with the verification date as its follow-up trigger.
+3. **Verify the outcome, never the process** — the check-in inspects the result against "done". Autonomy with clarity.
+4. **No silent decay** — an unverified handoff past its date becomes a `nudge` candidate automatically.
+
+Owner choice is fed by `people` files, whose capability read accumulates hiring/delegation judgment over time (demonstrated capability, curiosity, ownership, integrity — each with one evidence line, never adjectives alone). No command can interview anyone or build culture — only repeated delegation with clear outcomes does that. OS tracks the repetitions; you create the culture.
+
+---
+
+## Weekly horizon check
+
+Every weekly plan and review answers one standing question from the persona (long-term direction → this week):
+
+> **Does this week's 3–5 serve the 5–10yr direction?**
+
+The direction lives as 3 lines in `OS/Persona.md` (OKR north stars until written there). A week that doesn't serve it is replanned — or explicitly logged as a maintenance week *with reason*. Never silently off-course.
 
 ---
 
@@ -125,7 +177,8 @@ All external access goes through **Composio** — never service-native SDKs, nev
                           │
                  ┌────────▼────────┐
                  │ Reasoning Layer │
-                 │  (this skill)   │
+                 │  (this skill +  │
+                 │   persona lens) │
                  └────────┬────────┘
                           │
                  ┌────────▼────────┐
@@ -146,6 +199,7 @@ Composio access details (verified):
 
 - **SDK:** `composio` package ≥ 0.21 (`from composio import Composio`), key in `COMPOSIO_API_KEY`. Status check: `Composio().connected_accounts.list(limit=100)`.
 - **Execute pattern:** pin `connected_account_id` (multiple accounts per toolkit exist) and pass `dangerously_skip_version_check=True`.
+- **Proxy reads** (GitHub/Asana/HubSpot/Todoist/Linear/Notion/Airtable/GA/Search Console): `c.tools.proxy(endpoint, method, connected_account_id=...)` — Asana paths take no `/api/1.0` prefix; Linear is GraphQL POST `/graphql`.
 - **Dashboard:** keys and OAuth connects happen at `app.composio.dev` — never paste secrets in chat.
 - **Deprecated:** `composio-core` 0.7.x CLI hits a retired backend (every call HTTP 410). Do not debug it; use the v3 SDK or dashboard.
 
@@ -175,9 +229,11 @@ Composio access details (verified):
 | Search Console | Sites, queries, clicks/impressions | SEO evidence, brand-demand signal |
 | Hacker News | Top stories, NO_AUTH | AI radar input, keyword-filtered |
 
-Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, LeadIQ, Calendly, SerpApi, Bugsnag (all connected; Exa absent from the 09-16 census — search is currently a gap).
+Bonus toolkits observed in the reference setup: Sheets, Docs, Tasks, Vercel, LeadIQ, Calendly, SerpApi, Bugsnag.
 
-**Write policy (default READ ONLY):** safe reads (fetch/list/search/get/query) run freely. Consequential writes — posts, invoices, product writes, calendar creates, outbound emails — require explicit confirmation unless pre-authorized. An explicit task order ("do X") authorizes that job's low-risk reversible steps, but never irreversible ones.
+**Write policy (default READ ONLY):** safe reads (fetch/list/search/get/query) run freely. Consequential writes — posts, invoices, product writes, calendar creates, outbound emails, sent handoffs — require explicit confirmation unless pre-authorized. An explicit task order ("do X") authorizes that job's low-risk reversible steps, but never irreversible ones.
+
+**Known call-shape lessons** (in [`references/Commands.md`](./references/Commands.md)): `c.tools.proxy` takes `body=`, not `data=`; `SLACK_FETCH_CONVERSATION_HISTORY` needs an explicit `limit` or it silently returns `[]`; Asana paths take no `/api/1.0` prefix; paginate `connected_accounts.list` (default page is 50). A zero-result pull must be confirmed by a second call shape before it is recorded as a zero.
 
 ---
 
@@ -223,9 +279,9 @@ On macOS, OS notifies via Notification Center (`osascript`, no integration neede
 ## Reports & briefs
 
 - **Morning brief** — `GOOD MORNING`: today (3) · calendar · commitments · goal-health changes · risks · AI radar (≤3) · one recommendation.
-- **Evening brief** — `TODAY`: completed / missed / why / learned / carryover / drop / tomorrow (3). Ledger entry appended.
+- **Evening brief** — `TODAY`: completed / missed / why / learned / carryover / drop / tomorrow (3). Ledger entry appended. A list carried 3+ days without execution gets a verdict (defer/drop), not a bigger counter.
 - **Full Report** (`report`/`status`) — executive summary (≤5 lines) · goal health per KR with evidence and deltas · ranked attention list · open tasks · schedule anchored to real blocks · commitments & waiting-on (explicit vs inferred, with ages) · evidence log (tool outputs, counts, IDs) · dropped/deferred with reasons · guide-to-act checklist (numbered physical actions + what OS already executed digitally).
-- **Weekly / monthly reviews** — wins, KR progress, stalled projects, time allocation, goal drift, things to stop doing, next week's 3–5 priorities.
+- **Weekly / monthly reviews** — wins, KR progress, stalled projects, time allocation, goal drift, things to stop doing, next week's 3–5 priorities, **horizon check**.
 
 **Evidence rule:** digital completion = tool output (HIGH confidence). Physical completion = your confirmation (MEDIUM). Anything else = not done.
 
@@ -249,14 +305,14 @@ mkdir -p ~/.agents/skills/os
 cp -r SKILL.md references act ~/.agents/skills/os/
 ```
 
-Then invoke with `OS`, `brief`, `evening`, `status`, or `overwhelmed`.
+Then invoke with `OS`, `brief`, `evening`, `status`, `delegate`, or `overwhelmed`.
 
 **Verify the install:**
 
 ```bash
 ls ~/.claude/skills/os ~/.agents/skills/os 2>/dev/null
 head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.0
-ls ~/.agents/skills/os/references      # composio.md onboarding.md intelligence.md briefs.md vault.md decisions.md okrs.md
+ls ~/.agents/skills/os/references      # briefs.md composio.md decisions.md intelligence.md okrs.md onboarding.md vault.md + vault-state mirror
 ```
 
 ---
@@ -291,11 +347,13 @@ Your existing systems stay the source of truth (Gmail = communication, Calendar 
 │   ├── Ledger.md    # execution truth (append-only)
 │   └── Daily/       # dated daily action files
 └── OS/
-    ├── State.md     # baseline: KR summary, connections, autonomy, preferences
+    ├── State.md     # baseline: KR summary, connections, autonomy, preferences + persona pointer
+    ├── Persona.md   # who you are becoming (verbatim user canon + derived OS guidance)
     ├── Ledger.md    # append-only OS progress log (one entry per session)
     ├── Briefs/      # current day only: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md + active prep files
     ├── Reviews/     # current day only: YYYY-MM-DD-report.md, YYYY-Wxx.md, YYYY-MM.md
     ├── Cache/       # current day only: YYYY-MM-DD-<toolkit>.md (daily pulls, distilled facts)
+    ├── People/      # per-person files (created on first reference): context, threads, capability read
     └── Archives/    # retired Briefs/Cache/Reviews files from previous days
         ├── Briefs/
         ├── Cache/
@@ -303,8 +361,6 @@ Your existing systems stay the source of truth (Gmail = communication, Calendar 
 ```
 
 **Retention policy:** `Briefs/`, `Cache/`, and `Reviews/` hold only the **current day's** files. When a new day's brief/cache is generated, the previous day's files move to `OS/Archives/<subfolder>/` (move, never copy, never delete). `Ledger.md` and `State.md` are continuous and never archive.
-
-Reference layout (7 objectives): leadership role · execution leader · consulting revenue · AI-native OS · financial optionality · functional discipline · bigger life. Adapt `OKRs.md` to yours — the skill reads whatever objectives it finds.
 
 **Sync rule:** every vault write ends with an explicit-pathspec commit + push — never `git add -A` (keeps `.env` and drafts out):
 
@@ -317,6 +373,19 @@ git -C "$OBSIDIAN_VAULT" push origin main
 
 ---
 
+## Live vault-state mirror
+
+`references/` in this repo carries two kinds of files:
+
+| Kind | Files | Rule |
+|---|---|---|
+| **Skill docs** (canon here) | `briefs.md`, `composio.md`, `decisions.md`, `intelligence.md`, `okrs.md`, `onboarding.md`, `vault.md` | Byte-mirrors of the installed skill; verify with `diff -r` before pushing |
+| **Vault-state snapshot** (canon in the vault) | `Commands.md`, `Ledger.md`, `State.md`, `Persona.md` | Point-in-time mirror of the live `OS/` folder; re-synced on request, never auto-updated |
+
+The vault is the only writable canon for state. This repo is the canon for skill behavior. Both are private — account IDs and history stay out of public.
+
+---
+
 ## Autonomy levels
 
 | Level | Meaning |
@@ -325,7 +394,7 @@ git -C "$OBSIDIAN_VAULT" push origin main
 | `ASSISTED` | Create drafts, tasks, plans, proposed calendar blocks; write after approval. |
 | `AUTOMATED` | Execute explicitly pre-authorized low-risk actions directly. |
 
-Consequential external actions (send, cancel, commit you to someone, apply, purchase, delete) always require explicit confirmation unless pre-authorized. The agent recommends; you decide. Secrets never touch chat.
+Consequential external actions (send, cancel, commit you to someone, apply, purchase, delete, sent handoffs) always require explicit confirmation unless pre-authorized. The agent recommends; you decide. Secrets never touch chat.
 
 ---
 
@@ -335,40 +404,51 @@ Consequential external actions (send, cancel, commit you to someone, apply, purc
 Morning   You: "brief"
           OS: pulls each toolkit once, caches to OS/Cache/,
               writes OS/Briefs/...-morning.md —
-              3 priorities, calendar, risks, one recommendation.
+              3 leverage-ranked priorities, calendar, risks,
+              one recommendation. Horizon: does today serve the 5yr line?
 
 Midday    You: "scan gmail"
           OS: cache hit — classifies, extracts 2 commitments [O1][O3],
               proposes nudges. You approve one; OS executes via Composio.
 
+Afternoon You: "delegate onboarding checklist to Deniz"
+          OS: drafts handoff (outcome + constraints + non-goals +
+              Friday verification), you approve, OS logs it with
+              Friday as the follow-up trigger.
+
 Evening   You: "German 30m done, 3 apps sent, no Clario prep yet"
           OS: instruct→log-back→ledger loop; appends OS/Ledger.md
-              + OKR/Ledger.md (O1 72→75), writes
-              OS/Briefs/...-evening.md, commits + pushes.
-
-On demand You: "status"
-          OS: full KR-mapped report → OS/Reviews/...-report.md.
+              (O1 72→75), writes OS/Briefs/...-evening.md,
+              commits + pushes. Undecided items get verdicts, not counters.
 ```
 
 ---
 
 ## Syncing this repo
 
-Source of truth for day-to-day edits is the installed skill. To publish:
+Source of truth for day-to-day skill edits is the installed skill. To publish:
 
 ```bash
 cp ~/.agents/skills/os/SKILL.md ./SKILL.md   # or from ~/.claude/skills/os/
-cp -r ~/.agents/skills/os/references ./references
+cp -r ~/.agents/skills/os/references ./references   # skill docs only — or copy files explicitly to keep the vault-state mirror intact
 git add SKILL.md references README.md docs act
 git commit -m "os: <what changed>"
 git push origin main
 ```
 
-`SKILL.md` + `references/` here mirror the installed skill — check with `diff -r` before pushing.
+`SKILL.md` + skill-doc `references/` here mirror the installed skill — check with `diff -r` before pushing. Vault-state files (`Commands.md`, `Ledger.md`, `State.md`, `Persona.md`) are snapshots — refresh with an explicit copy from the vault, never `cp -r`.
 
 ---
 
 ## Changelog
+
+### Unreleased (persona-guided OS)
+- New **`delegate <outcome> to <name>`** lifecycle command — drafted handoffs (outcome + constraints + non-goals + verification date), gated, ledger-logged; overdue check-ins become `nudge` candidates.
+- **`people` capability read** — per-person files record capability/curiosity/ownership/integrity with one evidence line each; feeds owner choice for delegation.
+- **Weekly horizon check** — every plan and review answers whether the week's 3–5 serve the 5–10yr direction (`OS/Persona.md`); off-course weeks are replanned or logged as maintenance weeks with reason.
+- **Operating persona** — `OS/Persona.md` saved verbatim as user canon + derived OS guidance; wired into `State.md`, loaded every session via Read-first.
+- **Vault-state mirror** — `references/Commands.md`, `Ledger.md`, `State.md`, `Persona.md` snapshot the live vault (point-in-time, re-synced on request).
+- **Evening-brief discipline** — 3-day-uncarried items get verdicts (defer/drop), not bigger counters; briefs on quiet, deadline-free days are optional.
 
 ### v2.0.0 (2026-09-17)
 - Slim router: `SKILL.md` 1,895 → ~120 lines; details moved to `references/` (progressive disclosure, lower token cost).
@@ -378,6 +458,7 @@ git push origin main
 - Added redaction rule (meeting links/IDs/passcodes never in vault), `OKR/OKRs.md` primacy + numbering-drift rule, pointer to `OS/Commands.md` as live runbook.
 - Tightened trigger description (no longer fires on pure dev tasks).
 - New: `references/decisions.md` summary of vendored Act OPC protocol.
+- New: `okrs` / `generate okrs` command (goals → KRs → target years → `OKR/OKRs.md` + State/baseline alignment).
 
 ---
 
@@ -404,16 +485,19 @@ gh api repos/seyhunak/os-skill/pages --jq '{status, html_url, source}'
 ## FAQ
 
 **Is this another task manager?**
-No. It reduces load: max 3 daily priorities, explicit drop lists, and a default action of *ignore* for low-relevance input.
+No. It reduces load: max 3 daily priorities, explicit drop lists, verdicts instead of counters, and a default action of *ignore* for low-relevance input.
 
 **Does it replace my OKRs / projects / calendar?**
 No — it reads them. Your Obsidian `OKRs.md` stays the strategic source of truth; OS never restructures it.
+
+**What is the persona?**
+Your description of the operator you want to become, stored verbatim in `OS/Persona.md`. OS guides every brief and recommendation through it — leverage-ranked priorities, direct misses with numbers, reversible-fast / irreversible-gated — without imitating intensity for its own sake.
 
 **What if an integration isn't connected?**
 OS says so, names the gap, and keeps working from available sources. It never fabricates reads.
 
 **What does it do with my data?**
-Retrieves only what's needed for the current task, caches distilled facts (not raw dumps) in your own vault, and never reproduces sensitive content when a derived fact suffices.
+Retrieves only what's needed for the current task, caches distilled facts (not raw dumps) in your own vault, and never reproduces sensitive content when a derived fact suffices. The repo mirror is private, like the vault.
 
 **Why Composio v3, not the CLI?**
 The `composio-core` 0.7.x CLI targets a retired backend (HTTP 410 on every API call). The v3 SDK (`composio` ≥ 0.21) and dashboard are the working paths.
@@ -425,17 +509,19 @@ Any agent that loads `SKILL.md`-style skills: Claude Code (`~/.claude/skills/os/
 
 ## Roadmap
 
+- [x] Meeting prep packs (`prep` — purpose · participants · history · open questions · desired outcome)
+- [x] Weekly review against the ledger (now with horizon check)
+- [x] Delegation with verification loop (`delegate` + `people` capability read)
+- [ ] 5–10yr direction lines in `OS/Persona.md` (the horizon check's missing input)
 - [ ] Calendar write-back (proposed blocks → confirmed events, gated)
-- [ ] Meeting prep packs (purpose · participants · history · open questions · desired outcome)
-- [ ] Weekly review automation against the ledger
-- [ ] More evidence adapters (Jira, Notion, Drive — Linear connected 09-16)
+- [ ] More evidence adapters (Jira, Drive — Linear/Notion/Airtable/GA connected)
 - [ ] Per-repo engineering setup guide (`docs/engineering.md`)
 
 ---
 
 ## Contributing
 
-Small, reviewable PRs. Keep `SKILL.md` + `references/` exact mirrors of the working installed skill; put guides and site changes in `README.md`/`docs/`. Never commit secrets, tokens, or private vault content.
+Small, reviewable PRs. Keep `SKILL.md` + skill-doc `references/` exact mirrors of the working installed skill; put guides and site changes in `README.md`/`docs/`. Vault-state snapshots (`Commands.md`, `Ledger.md`, `State.md`, `Persona.md`) refresh only by explicit copy from the vault. Never commit secrets, tokens, or public vault content — this repo stays private while it carries state.
 
 ---
 
