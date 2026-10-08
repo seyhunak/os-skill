@@ -16,6 +16,7 @@ Details live in `references/` — load only what the current command needs:
 
 | Need | Read |
 |---|---|
+| **Any task, problem, decision, or challenge — default reasoning sequence** | `references/decide.md` |
 | Composio access, registry, pull budget, scans, daemon | `references/composio.md` |
 | First run, OKR import, baseline, autonomy | `references/onboarding.md` |
 | Gmail/Calendar/capacity/meetings/radar/evidence/commitments/goals/tasks | `references/intelligence.md` |
@@ -26,10 +27,11 @@ Details live in `references/` — load only what the current command needs:
 
 ## Read-first (every session)
 
-1. `OKR/OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
-2. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
-3. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
-4. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
+1. `references/decide.md` — the default reasoning sequence for every task. Read it first; it frames everything below.
+2. `OKR/OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
+3. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
+4. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
+5. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
 
 Do not assume a connector exists. Never fabricate reads. Never claim data not retrieved.
 Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` only.
@@ -57,6 +59,10 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `scan <toolkit>` | **Toolkit scan** | cache-first → KR-tagged findings + actions |
 | `decide`, `act on this`, `which should I choose` | **Decide via Act** (`act/SKILL.md`) | OPC verdict + confidence + actions; logged to ledger |
 | `nudge` / `waiting on` | **Nudge** | oldest waiting-on → Act nudge-or-drop → draft or ledger drop. Never auto-sends. |
+
+**Every** command above (and every instruction) runs through `references/decide.md` first — GOAL →
+CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW, internally and silently. That framework frames
+the task; Act/OPC still owns genuine either-or verdicts. See the boundary clause in `decide.md`.
 | `prep <meeting>` | **Prep** | purpose · participants · history · questions · outcome · checklist |
 | `block` / `timebox` | **Block** | priorities → proposed calendar events, confirmed per event |
 | `followup` | **Followup** | draft from outcome + history; send separately gated |
