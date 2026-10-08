@@ -12,7 +12,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 
 - 📖 **Docs site:** `https://seyhunak.github.io/os-skill/` *(GitHub Pages — see [Docs](#docs-website-github-pages))*
 - 🧭 **Operating persona:** [`references/Persona.md`](./references/Persona.md) — who the operator is becoming; every brief, review, and recommendation is guided through it
-- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (composio · onboarding · intelligence · briefs · vault · decisions · okrs + live vault-state mirror) + [`act/`](./act) (vendored OPC decision skill)
+- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (decide · composio · onboarding · intelligence · briefs · vault · okrs + live vault-state mirror) + [`act/`](./act) (vendored source of the forced count)
 - 🧾 **License:** [MIT](./LICENSE.md)
 - 🗒️ **Changelog:** see [Changelog](#changelog) below
 
@@ -114,7 +114,7 @@ OBSERVE → UNDERSTAND → CONNECT → PRIORITIZE → PLAN
 | **Log** | Every session appends one entry to `OS/Ledger.md` (done · KR deltas · decisions · carryover · at-risk flags) and syncs the vault via explicit-pathspec commit + push. Numbers over adjectives; unknown stays unknown. |
 | **Review** | Morning brief, evening brief, weekly review with [horizon check](#weekly-horizon-check), monthly review, and on-demand full reports. Behavior-vs-goals drift is surfaced honestly. |
 
-Decisions are never improvised or hedged: every genuine choice runs the Act skill's OPC protocol (options → possibilities → count → constraints → forced decision → decision document). OS decides **why / what / when**; Act decides **which**. Verdicts return to OS as ledger decisions with confidence scores and owned actions.
+Every decision — brief, scan, review, or a genuine either-or — runs one framework: [`references/decide.md`](./references/decide.md). The spine is **GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW**. Steps 3–5 switch to the **forced count** (options → possibilities → count → constraints → forced decision → decision document) when the choice is real. OS decides **why / what / when**; the count decides **which**. Verdicts return to the ledger with confidence scores and owned actions.
 
 ---
 
@@ -312,7 +312,7 @@ Then invoke with `OS`, `brief`, `evening`, `status`, `delegate`, or `overwhelmed
 ```bash
 ls ~/.claude/skills/os ~/.agents/skills/os 2>/dev/null
 head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.0
-ls ~/.agents/skills/os/references      # briefs.md composio.md decisions.md intelligence.md okrs.md onboarding.md vault.md + vault-state mirror
+ls ~/.agents/skills/os/references      # briefs.md composio.md decide.md intelligence.md okrs.md onboarding.md vault.md + vault-state mirror
 ```
 
 ---
@@ -379,7 +379,7 @@ git -C "$OBSIDIAN_VAULT" push origin main
 
 | Kind | Files | Rule |
 |---|---|---|
-| **Skill docs** (canon here) | `briefs.md`, `composio.md`, `decisions.md`, `intelligence.md`, `okrs.md`, `onboarding.md`, `vault.md` | Byte-mirrors of the installed skill; verify with `diff -r` before pushing |
+| **Skill docs** (canon here) | `briefs.md`, `composio.md`, `decide.md`, `intelligence.md`, `okrs.md`, `onboarding.md`, `vault.md` | Byte-mirrors of the installed skill; verify with `diff -r` before pushing |
 | **Vault-state snapshot** (canon in the vault) | `Commands.md`, `Ledger.md`, `State.md`, `Persona.md` | Point-in-time mirror of the live `OS/` folder; re-synced on request, never auto-updated |
 
 The vault is the only writable canon for state. This repo is the canon for skill behavior. Both are private — account IDs and history stay out of public.
@@ -443,6 +443,7 @@ git push origin main
 ## Changelog
 
 ### Unreleased (persona-guided OS)
+- **Single decision framework.** `references/decide.md` is now the whole decision authority: the spine **GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW** runs on every OS task, and steps 3–5 switch to the vendored Act **forced count** when the choice is genuine. Replaces the two-process split (`decide.md` + `decisions.md` with a boundary clause); `references/decisions.md` is deleted, `act/` stays only as the upstream source of the count. Loaded as Read-first #1.
 - New **`delegate <outcome> to <name>`** lifecycle command — drafted handoffs (outcome + constraints + non-goals + verification date), gated, ledger-logged; overdue check-ins become `nudge` candidates.
 - **`people` capability read** — per-person files record capability/curiosity/ownership/integrity with one evidence line each; feeds owner choice for delegation.
 - **Weekly horizon check** — every plan and review answers whether the week's 3–5 serve the 5–10yr direction (`OS/Persona.md`); off-course weeks are replanned or logged as maintenance weeks with reason.

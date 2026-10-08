@@ -127,8 +127,8 @@ Rules: append-only, never rewrite past entries; numbers over adjectives; if noth
 | `log`, `log progress`, `sync`, `update os` | **Log & sync** | append ledger entry + sync |
 | `report`, `full report`, `status` | **Full Report** (see Full Report) | scan all live sources → KR-mapped long page + act checklist |
 | `scan <toolkit>` — gmail, calendar, zoho, github, supabase, slack, notion, airtable, ga | **Toolkit scan** (see Toolkit scans) | cache-first read → KR-tagged findings + actions |
-| `decide`, `act on this`, `decide for me`, `which should I choose`, `force a decision` | **Decide via Act** (see Decision-Making) | OPC protocol → decision document; verdict logged, actions get owners |
-| `nudge`, `nudge the oldest`, `waiting on` | **Nudge** (see Lifecycle commands) | oldest waiting-on item → Act nudge-or-drop → drafted nudge or ledger drop |
+| `decide`, `act on this`, `decide for me`, `which should I choose`, `force a decision` | **Decide** (`references/decide.md`) | spine → forced count → decision document; verdict logged, actions get owners |
+| `nudge`, `nudge the oldest`, `waiting on` | **Nudge** (see Lifecycle commands) | oldest waiting-on item → decide nudge-or-drop (forced count) → drafted nudge or ledger drop |
 | `prep <meeting>`, `prep for <name>` | **Prep** (see Lifecycle commands) | meeting prep pack from calendar + Gmail + ledger |
 | `block`, `timebox`, `schedule it` | **Block** (see Lifecycle commands) | brief priorities → proposed calendar events, gated per event |
 | `followup`, `draft follow-up` | **Followup** (see Lifecycle commands) | drafted follow-up from outcome notes + thread history; send stays gated |
