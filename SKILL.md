@@ -27,10 +27,11 @@ Details live in `references/` — load only what the current command needs:
 ## Read-first (every session)
 
 1. `references/decide.md` — the single decision framework. Read it first; it frames everything below.
-2. `OKR/OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
+2. `Career/OKR/Career - OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
 3. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
 4. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
 5. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
+6. `Inbox/Collect/Mobile - Inbox.md` — triage any entry without a `✅ triaged` marker: log-backs → ledger/tracker (MEDIUM confidence, user-reported), questions → answer in this session, then append `> ✅ triaged YYYY-MM-DD HH:MM → <where it went>` under each processed entry. Missing/empty file = nothing to do, never an error.
 
 Do not assume a connector exists. Never fabricate reads. Never claim data not retrieved.
 Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` only.
@@ -64,9 +65,9 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `delegate <outcome> to <name>` | **Delegate** | outcome + constraints + owner + verification date → drafted handoff, gated; logged to ledger |
 | `defer` / `drop <item>` | **Defer / Drop** | ledger-logged with reason, never silent |
 | `cost` / `spend` | **Cost** | spend vs cap, burn rate, cheapest lever; warn at 80% |
-| `people <name>` | **People** | `OS/People/<name>.md`: context, threads, last touch, next move + capability read |
+| `people <name>` | **People** | `Life/People/<name>.md`: context, threads, last touch, next move + capability read |
 | `stale` | **Stale** | >14d rot list → decide-ready revive-or-drop feed |
-| `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `OKR/OKRs.md` → approval → writes + aligns State/baseline |
+| `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `Career/OKR/Career - OKRs.md` → approval → writes + aligns State/baseline |
 
 > **Every** command above (and every instruction) runs through `references/decide.md` — GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW, internally and silently. Steps 3–5 switch to the **forced count** when the choice is genuine. That one file is the whole decision authority; `act/` remains only the vendored upstream source of the count.
 
@@ -88,14 +89,22 @@ Replies stay concise (brief first, detail on request). Writes go through the aut
 ## Vault in 60 seconds (full doc: `references/vault.md`)
 
 ```
-<vault>/
-├── OKR/  OKRs.md (strategy, read-only) · Ledger.md · Daily/
-└── OS/   State.md · Ledger.md · Briefs/ (today) · Reviews/ (today)
-          · Cache/ (today: YYYY-MM-DD-<toolkit>.md) · Archives/{Briefs,Cache,Reviews}/
-          · People/ (on first reference)
+<vault>/   reorganized 2026-10-12 — six top-level areas, never add a seventh
+├── Inbox/     Collect/ (clippings) · Auto Learn/ (ingested)
+├── Career/    Jobs/ · Interviews/ · Resume/ · OKR/
+│              └── OKR/  Career - OKRs.md (strategy, read-only) · OKR - Ledger.md
+├── Business/  Projects/ · Products/ · Seyhun Akyurek/ · 48h/ · Outreach/ · Services/
+├── Knowledge/ AI/ · Research/ · Wiki/ · Prompts/ · Skills/ · Learning/
+├── Content/   Blog/ · Deutsch/
+├── Life/      People/ · Tasks/ · Finance/ · Playbooks/ · Daily Signal Reports/ · UAE/
+├── _Archive/  retired notes — never delete, move here
+└── OS/        State.md · Ledger.md · Commands.md · Persona.md · Briefs/ (today)
+               · Reviews/ (today) · Cache/ (today: YYYY-MM-DD-<toolkit>.md)
+               · Archives/{Briefs,Cache,Reviews}/   ← Person files live in Life/People/
 ```
 
 - Retention: `Briefs/`, `Cache/`, `Reviews/` hold **current day only**; previous day moves to `OS/Archives/<subfolder>/` (move, never copy/delete). `State.md`/`Ledger.md` never archive.
+- Filenames outside `OS/`: `Titlecase - Titlecase` with ` - ` separator only, `YYYY-MM-DD` dates appended last, month-only `YYYY-MM`, acronyms uppercase. Never delete a vault file — superseded notes move to `_Archive/`. Rollback for the 2026-10-12 reorg: branch `backup/pre-reorg-2026-10-12`.
 - Ledger (mandatory, append-only): `### YYYY-MM-DD HH:MM` + Done / KR deltas / Decisions / Carryover / At-risk flags. Numbers over adjectives; "no KR movement — reason" beats skipping.
 - Redaction: meeting links/IDs/passcodes, credentials, tokens never stored in vault. Credentials-free prep files only.
 - Sync: explicit pathspecs only (`git add "OS/..."`, never `-A`), commit `os: <what>` as `Seyhun Akyurek <seyhunakyurek@gmail.com>`, push `main`. Report push failures, keep local state.

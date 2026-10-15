@@ -4,25 +4,29 @@
 
 When Obsidian is available, treat Markdown as a first-class source.
 
-The user's `OKRs.md` remains human-readable.
+The user's `Career/OKR/Career - OKRs.md` remains human-readable.
 
 Do not force the user into a database format.
 
-The system should understand:
+The system should understand the vault's six top-level areas (reorganized 2026-10-12 — do not create new top-level folders):
 
 ```text
-/OKRs.md
-/Projects/
-/Areas/
-/Career/
-/AI/
-/Meetings/
-/People/
-/Daily/
-/Reviews/
+/Inbox/       Collect/ (clippings), Auto Learn/ (ingested chats)
+/Career/      Jobs/, Interviews/, Resume/, Resumes/, Contacts/, Guides/, OKR/
+/Business/    Projects/, Products/, Crafted Company/, Seyhun Akyurek/, 48h/, Outreach/, Services/
+/Knowledge/   AI/, Research/, Wiki/, Prompts/, Skills/, Mnemosyne/, Learning/
+/Content/     Blog/, Deutsch/
+/Life/        People/, Tasks/, Finance/, Playbooks/, Daily Signal Reports/, UAE/, Vacation/, Kanban/
+/_Archive/    retired notes — never delete, move here
+/OS/          automation layer (exempt from naming conventions — see below)
 ```
 
-when those structures exist.
+Path notes after the reorg:
+- Strategic truth moved: `Career/OKR/Career - OKRs.md` + `Career/OKR/OKR - Ledger.md`.
+- People files live in `Life/People/` (not `OS/People/`).
+- Daily signal reports live in `Life/Daily Signal Reports/` (not root `/Daily/`).
+- Old roots `/Projects/`, `/Areas/`, `/AI/`, `/Meetings/`, `/People/`, `/Daily/`, `/Reviews/` no longer exist — resolve to `Business/Projects/`, `Career/`, `Knowledge/AI/`, `Career/Interviews/`, `Life/People/`, `Life/Daily Signal Reports/`, `OS/Reviews/` respectively.
+- Wikilinks written before 2026-10-12 may still read `[[OKR/OKRs]]` / `[[OKR/Ledger]]` — treat as pointing at `Career/OKR/`, fix on touch.
 
 ---
 
@@ -70,23 +74,31 @@ Do not overwrite strategic thinking without permission.
 
 # OS Folder, Ledger, Commands & Sync
 
-All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek` (git `seyhunak/obsidian-vault`, branch `main`). `OKR/` (OKRs.md, Ledger.md, Daily/) remains the strategic source of truth — OS reads it, never restructures it. `OS/` is the operating layer: what OS observed, decided, and did.
+All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek` (git `seyhunak/obsidian-vault`, branch `main`; reorg rollback branch `backup/pre-reorg-2026-10-12`). `Career/OKR/` (`Career - OKRs.md` strategy, `OKR - Ledger.md` execution tracker) remains the strategic source of truth — OS reads it, never restructures it. `OS/` is the operating layer: what OS observed, decided, and did.
+
+Vault-wide conventions (from `AGENTS.md`): six top-level areas only — `Inbox/`, `Career/`, `Business/`, `Knowledge/`, `Content/`, `Life/` — plus `OS/` and `_Archive/`. Filenames `Titlecase - Titlecase` (` - ` separator only), dates `YYYY-MM-DD` last (month-only `YYYY-MM`), acronyms uppercase, no underscores or in-word hyphens. **Never delete a file** — superseded notes move to `_Archive/`. `OS/` is exempt from the naming convention so dated automation files keep their `YYYY-MM-DD-*` shape.
+
+Automation hooks that depend on paths (do not break): `Career/Resume/scripts/build_pdf.py` and `score_ats.py` glob `Career/Resume/Resume - *.md`.
 
 ## Folder layout (create on first run if missing)
 
 ```text
 OS/
-├── State.md    # baseline: objectives/KR summary, connections, autonomy, preferences
-├── Ledger.md   # append-only progress log — every session appends one entry
-├── Briefs/     # dated briefs: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
-│               #   + active prep files: YYYY-MM-DD-<topic>.md
-├── Reviews/    # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
-├── Cache/      # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
-└── Archives/   # retired Briefs/Cache/Reviews files from previous days
+├── State.md     # baseline: objectives/KR summary, connections, autonomy, preferences
+├── Ledger.md    # append-only progress log — every session appends one entry
+├── Commands.md  # exact working Composio calls (slugs, account IDs, proxy paths) — authority
+├── Persona.md   # the operator persona every brief/review is filtered through
+├── Briefs/      # dated briefs: YYYY-MM-DD-morning.md, YYYY-MM-DD-evening.md
+│                #   + active prep files: YYYY-MM-DD-<topic>.md
+├── Reviews/     # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
+├── Cache/       # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
+└── Archives/    # retired Briefs/Cache/Reviews files from previous days
     ├── Briefs/
     ├── Cache/
     └── Reviews/
 ```
+
+There is **no** `OS/People/` folder. Person files go in `Life/People/` — created on first reference, named `People - <Name>.md` to match the vault convention.
 
 ## Retention policy — current day only, archive on the fly
 
@@ -151,7 +163,7 @@ Small verbs for the hardest list operations. All are cache-first, KR-tagged, and
 * **Delegate** — hand an outcome to a capable person without micromanaging it: outcome + constraints + owner + verification date. Output is a drafted handoff (what done looks like, hard constraints, explicit non-goals, check-in date), gated before it goes anywhere, logged to the ledger with the verification date as the follow-up trigger. The check-in verifies the outcome, never the process — autonomy with clarity. Unverified past the date, it becomes a `nudge` candidate, never silent decay.
 * **Defer / Drop** — move an item to carryover with a dated reason (defer) or kill it with cause (drop). Both append to the ledger. Silent decay — items vanishing without a verdict — is the failure mode these verbs exist to prevent.
 * **Cost** — Composio pulls × toolkits this month plus model/token spend vs the monthly cap. Output: spent, burn rate, projected overrun, cheapest lever (usually: fewer pulls, narrower queries). Set the cap once; OS warns at 80%.
-* **People** — per-person file under `OS/People/<name>.md` (created on first reference): who, role, context, open threads with ages, last touch, next move. One file per person, distilled facts only. Capability read (as far as a vault can judge: demonstrated capability, curiosity, ownership, integrity — each with one evidence line, never adjectives alone) records hiring/delegation judgment over time. Feeds prep packs, nudges, and `delegate` owner choice.
+* **People** — per-person file under `Life/People/<name>.md` (created on first reference): who, role, context, open threads with ages, last touch, next move. One file per person, distilled facts only. Capability read (as far as a vault can judge: demonstrated capability, curiosity, ownership, integrity — each with one evidence line, never adjectives alone) records hiring/delegation judgment over time. Feeds prep packs, nudges, and `delegate` owner choice.
 * **Stale** — cross-source rot list: Asana/Linear/Todoist items, threads, drafts untouched >14 days (threshold adjustable). Output is a revive-or-drop feed ordered by KR value, each line Act-ready. `stale` finds; `decide` kills or revives; `defer`/`drop` records.
 
 ## Vault sync rule
