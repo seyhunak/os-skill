@@ -45,3 +45,7 @@ Entries arrive untriaged — triage them at read-first step 6.
 - The app is iOS-only. A standalone install needs a trusted developer certificate on the
   phone once per certificate.
 - The app is a viewer plus settings; all rendering and all writing happen in the page.
+- Its setup screen prefills the tailnet URL from a shipped default in `App.tsx`, so a fresh
+  install normally needs only the token pasted once — that lands in the keychain.
+  `EXPO_PUBLIC_OS_HOST` / `EXPO_PUBLIC_OS_TOKEN` prefill more at build time, but the token
+  one inlines into the JS bundle: keep it in the build shell, out of the vault.
