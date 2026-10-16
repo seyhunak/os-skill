@@ -12,7 +12,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 
 - 📖 **Docs site:** `https://seyhunak.github.io/os-skill/` *(GitHub Pages — see [Docs](#docs-website-github-pages))*
 - 🧭 **Operating persona:** [`references/Persona.md`](./references/Persona.md) — who the operator is becoming; every brief, review, and recommendation is guided through it
-- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (decide · composio · onboarding · intelligence · briefs · vault · okrs + live vault-state mirror) + [`act/`](./act) (vendored source of the forced count)
+- 📜 **Full operating manual:** [`SKILL.md`](./SKILL.md) (slim v2 router, ~120 lines) + [`references/`](./references) (decide · composio · onboarding · intelligence · briefs · vault · mobile · okrs + live vault-state mirror) + [`act/`](./act) (vendored source of the forced count)
 - 🧾 **License:** [MIT](./LICENSE.md)
 - 🗒️ **Changelog:** see [Changelog](#changelog) below
 
@@ -379,7 +379,7 @@ git -C "$OBSIDIAN_VAULT" push origin main
 
 | Kind | Files | Rule |
 |---|---|---|
-| **Skill docs** (canon here) | `briefs.md`, `composio.md`, `decide.md`, `intelligence.md`, `okrs.md`, `onboarding.md`, `vault.md` | Byte-mirrors of the installed skill; verify with `diff -r` before pushing |
+| **Skill docs** (canon here) | `briefs.md`, `composio.md`, `decide.md`, `intelligence.md`, `mobile.md`, `okrs.md`, `onboarding.md`, `vault.md` | Byte-mirrors of the installed skill; verify with `diff -r` before pushing |
 | **Vault-state snapshot** (canon in the vault) | `Commands.md`, `Ledger.md`, `State.md`, `Persona.md` | Point-in-time mirror of the live `OS/` folder; re-synced on request, never auto-updated |
 
 The vault is the only writable canon for state. This repo is the canon for skill behavior. Both are private — account IDs and history stay out of public.
@@ -441,6 +441,11 @@ git push origin main
 ---
 
 ## Changelog
+
+### v2.0.1 (2026-10-16)
+- **Reorg path fixes.** The mobile inbox is `Content/Collect/Mobile - Inbox.md` — clippings moved a second time, out of `Inbox/Collect/`. Read-first step 6 and the vault maps in `SKILL.md` / `references/vault.md` now say so; the old path is documented as dead, not silently dropped.
+- **New `references/mobile.md`** — the phone surface: tailnet URL, `~/.os-mobile-token` (mode 600), LaunchAgent `com.seyhun.os-mobile`, the `?theme=auto|light|dark` parameter, the one file the page may write, and the token-redaction rule. Wired into the router table and the `OS/` folder map, which now lists `Mobile/` (page + iOS app).
+- **Why a mobile doc at all:** the phone became a real OS surface — it files log-backs that the next session triages — and none of it was written down outside this machine.
 
 ### Unreleased (persona-guided OS)
 - **Single decision framework.** `references/decide.md` is now the whole decision authority: the spine **GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW** runs on every OS task, and steps 3–5 switch to the vendored Act **forced count** when the choice is genuine. Replaces the two-process split (`decide.md` + `decisions.md` with a boundary clause); `references/decisions.md` is deleted, `act/` stays only as the upstream source of the count. Loaded as Read-first #1.

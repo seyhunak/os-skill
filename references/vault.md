@@ -11,11 +11,11 @@ Do not force the user into a database format.
 The system should understand the vault's six top-level areas (reorganized 2026-10-12 — do not create new top-level folders):
 
 ```text
-/Inbox/       Collect/ (clippings), Auto Learn/ (ingested chats)
+/Inbox/       unsorted intake (Inbox - Index.md)
 /Career/      Jobs/, Interviews/, Resume/, Resumes/, Contacts/, Guides/, OKR/
 /Business/    Projects/, Products/, Crafted Company/, Seyhun Akyurek/, 48h/, Outreach/, Services/
 /Knowledge/   AI/, Research/, Wiki/, Prompts/, Skills/, Mnemosyne/, Learning/
-/Content/     Blog/, Deutsch/
+/Content/     Blog/, Deutsch/, Collect/ (clippings: Mobile - Inbox.md, Auto/)
 /Life/        People/, Tasks/, Finance/, Playbooks/, Daily Signal Reports/, UAE/, Vacation/, Kanban/
 /_Archive/    retired notes — never delete, move here
 /OS/          automation layer (exempt from naming conventions — see below)
@@ -25,6 +25,8 @@ Path notes after the reorg:
 - Strategic truth moved: `Career/OKR/Career - OKRs.md` + `Career/OKR/OKR - Ledger.md`.
 - People files live in `Life/People/` (not `OS/People/`).
 - Daily signal reports live in `Life/Daily Signal Reports/` (not root `/Daily/`).
+- Clippings moved a second time: `Inbox/Collect/*` → `Content/Collect/*` (2026-10-15). The mobile inbox is `Content/Collect/Mobile - Inbox.md` — there is no `Inbox/Collect/` any more.
+- The phone surface moved: `OS/mobile/` → `OS/Mobile/` (2026-10-16), and it now also holds `app/`, the iOS client. See `references/mobile.md`.
 - Old roots `/Projects/`, `/Areas/`, `/AI/`, `/Meetings/`, `/People/`, `/Daily/`, `/Reviews/` no longer exist — resolve to `Business/Projects/`, `Career/`, `Knowledge/AI/`, `Career/Interviews/`, `Life/People/`, `Life/Daily Signal Reports/`, `OS/Reviews/` respectively.
 - Wikilinks written before 2026-10-12 may still read `[[OKR/OKRs]]` / `[[OKR/Ledger]]` — treat as pointing at `Career/OKR/`, fix on touch.
 
@@ -92,6 +94,7 @@ OS/
 │                #   + active prep files: YYYY-MM-DD-<topic>.md
 ├── Reviews/     # weekly/monthly reviews: YYYY-Wxx.md, YYYY-MM.md
 ├── Cache/       # daily service pulls: YYYY-MM-DD-<toolkit>.md (see Daily pull budget)
+├── Mobile/      # phone surface: server.py (tailnet page) + app/ (Expo client) + assets/
 └── Archives/    # retired Briefs/Cache/Reviews files from previous days
     ├── Briefs/
     ├── Cache/
@@ -99,6 +102,8 @@ OS/
 ```
 
 There is **no** `OS/People/` folder. Person files go in `Life/People/` — created on first reference, named `People - <Name>.md` to match the vault convention.
+
+The phone page is the only OS writer outside these agent-driven paths, and it appends to exactly one file: `Content/Collect/Mobile - Inbox.md`. It reads only `OS/Briefs/`, `OS/Ledger.md` and that inbox. Details: `references/mobile.md`.
 
 ## Retention policy — current day only, archive on the fly
 

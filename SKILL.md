@@ -1,10 +1,10 @@
 ---
 name: os
-version: 2.0.0
+version: 2.0.1
 description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, delegate, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
 ---
 
-# OS — Personal Operating System (v2.0.0)
+# OS — Personal Operating System (v2.0.1)
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
@@ -22,6 +22,7 @@ Details live in `references/` — load only what the current command needs:
 | Gmail/Calendar/capacity/meetings/radar/evidence/commitments/goals/tasks | `references/intelligence.md` |
 | Morning/evening/report/weekly/monthly/review/overwhelm formats | `references/briefs.md` |
 | Vault layout, retention, ledger, sync, redaction, privacy, failures | `references/vault.md` |
+| Phone access — tailnet page, token, LaunchAgent, iOS app | `references/mobile.md` |
 | Generate OKRs from goals → KRs → target years | `references/okrs.md` |
 
 ## Read-first (every session)
@@ -31,7 +32,7 @@ Details live in `references/` — load only what the current command needs:
 3. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
 4. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
 5. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
-6. `Inbox/Collect/Mobile - Inbox.md` — triage any entry without a `✅ triaged` marker: log-backs → ledger/tracker (MEDIUM confidence, user-reported), questions → answer in this session, then append `> ✅ triaged YYYY-MM-DD HH:MM → <where it went>` under each processed entry. Missing/empty file = nothing to do, never an error.
+6. `Content/Collect/Mobile - Inbox.md` — triage any entry without a `✅ triaged` marker: log-backs → ledger/tracker (MEDIUM confidence, user-reported), questions → answer in this session, then append `> ✅ triaged YYYY-MM-DD HH:MM → <where it went>` under each processed entry. Missing/empty file = nothing to do, never an error.
 
 Do not assume a connector exists. Never fabricate reads. Never claim data not retrieved.
 Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` only.
@@ -90,17 +91,18 @@ Replies stay concise (brief first, detail on request). Writes go through the aut
 
 ```
 <vault>/   reorganized 2026-10-12 — six top-level areas, never add a seventh
-├── Inbox/     Collect/ (clippings) · Auto Learn/ (ingested)
+├── Inbox/     unsorted intake (Inbox - Index.md)
 ├── Career/    Jobs/ · Interviews/ · Resume/ · OKR/
 │              └── OKR/  Career - OKRs.md (strategy, read-only) · OKR - Ledger.md
 ├── Business/  Projects/ · Products/ · Seyhun Akyurek/ · 48h/ · Outreach/ · Services/
 ├── Knowledge/ AI/ · Research/ · Wiki/ · Prompts/ · Skills/ · Learning/
-├── Content/   Blog/ · Deutsch/
+├── Content/   Blog/ · Deutsch/ · Collect/ (clippings: Mobile - Inbox.md, Auto/)
 ├── Life/      People/ · Tasks/ · Finance/ · Playbooks/ · Daily Signal Reports/ · UAE/
 ├── _Archive/  retired notes — never delete, move here
 └── OS/        State.md · Ledger.md · Commands.md · Persona.md · Briefs/ (today)
                · Reviews/ (today) · Cache/ (today: YYYY-MM-DD-<toolkit>.md)
-               · Archives/{Briefs,Cache,Reviews}/   ← Person files live in Life/People/
+               · Archives/{Briefs,Cache,Reviews}/ · Mobile/ (phone page + iOS app)
+               · Person files live in Life/People/
 ```
 
 - Retention: `Briefs/`, `Cache/`, `Reviews/` hold **current day only**; previous day moves to `OS/Archives/<subfolder>/` (move, never copy/delete). `State.md`/`Ledger.md` never archive.
