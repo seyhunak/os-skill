@@ -23,6 +23,10 @@ curl -s -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:8765/health" \
   `127.0.0.1:8765`. The Mac must be awake; if it slept, retry before debugging.
 - Auth: `?token=` or `Authorization: Bearer`. `/icon.png` is deliberately public.
 - Appearance: `?theme=auto|light|dark`; `auto` follows the OS. The app passes its own.
+- Framing: the app requests `?embed=1`, which hides the page's own brand row — the shell
+  bar above it already carries the mark, the name and the masked host. Standalone browser
+  use is unchanged. The flag rides along on the page's own links and its send form, so it
+  never flickers back while you use it inside the app.
 - After editing `server.py`: `launchctl kickstart -k gui/$(id -u)/com.seyhun.os-mobile`.
 
 ## What it may write
