@@ -5,7 +5,7 @@ wraps that page in a shell.
 
 | Path | What it is |
 |---|---|
-| `OS/Mobile/server.py` | The page: Brief · Ledger · Inbox · Send. Reads `OS/Briefs/`, `OS/Ledger.md`, the mobile inbox. |
+| `OS/Mobile/server.py` | The page: Brief · OKR · Ledger · Inbox · Send. Reads `OS/Briefs/`, `Career/OKR/Career - OKRs.md` (alignment source), `OS/Ledger.md`, the mobile inbox. |
 | `OS/Mobile/assets/` | The OS mark. `os-icon.svg` / `os-mark.svg` are source; the PNGs are rasterized from them. |
 | `OS/Mobile/app/` | Expo client (SDK 57) wrapping the page. Tracked by the vault repo. |
 
@@ -32,7 +32,7 @@ curl -s -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:8765/health" \
 ## What it may write
 
 One thing only: it appends entries to `Content/Collect/Mobile - Inbox.md`. No sends, no
-pulls, no other vault writes, no reads beyond the brief, the ledger and that inbox.
+pulls, no other vault writes, no reads beyond the brief, the OKRs, the ledger and that inbox.
 Entries arrive untriaged — triage them at read-first step 6.
 
 ## Never
