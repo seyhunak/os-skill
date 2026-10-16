@@ -12,10 +12,10 @@ The system should understand the vault's six top-level areas (reorganized 2026-1
 
 ```text
 /Inbox/       unsorted intake (Inbox - Index.md)
-/Career/      Jobs/, Interviews/, Resume/, Resumes/, Contacts/, Guides/, OKR/
+/Career/      Jobs/, Interviews/, Resume/ (CV/, Template/, Recruiters/, Supporting Documents/, Scripts/), Guides/, OKR/
 /Business/    Projects/, Products/, Crafted Company/, Seyhun Akyurek/, 48h/, Outreach/, Services/
 /Knowledge/   AI/, Research/, Wiki/, Prompts/, Skills/, Mnemosyne/, Learning/
-/Content/     Blog/, Deutsch/, Collect/ (clippings: Mobile - Inbox.md, Auto/)
+/Content/     Blog/, Deutsch/, Collect/ (clippings: Mobile - Inbox.md, Auto/, Shopping/, Travel/, Video/)
 /Life/        People/, Tasks/, Finance/, Playbooks/, Daily Signal Reports/, UAE/, Vacation/, Kanban/
 /_Archive/    retired notes — never delete, move here
 /OS/          automation layer (exempt from naming conventions — see below)
@@ -28,6 +28,7 @@ Path notes after the reorg:
 - Clippings moved a second time: `Inbox/Collect/*` → `Content/Collect/*` (2026-10-15). The mobile inbox is `Content/Collect/Mobile - Inbox.md` — there is no `Inbox/Collect/` any more.
 - The phone surface moved: `OS/mobile/` → `OS/Mobile/` (2026-10-16), and it now also holds `app/`, the iOS client. See `references/mobile.md`.
 - Old roots `/Projects/`, `/Areas/`, `/AI/`, `/Meetings/`, `/People/`, `/Daily/`, `/Reviews/` no longer exist — resolve to `Business/Projects/`, `Career/`, `Knowledge/AI/`, `Career/Interviews/`, `Life/People/`, `Life/Daily Signal Reports/`, `OS/Reviews/` respectively.
+- Resume consolidated 2026-10-16: variants and rendered CVs now live in `Career/Resume/CV/`; `Template/`, `Recruiters/`, `Supporting Documents/`, `Scripts/` are its siblings. There is no `Career/Resume/Resumes/` or `Career/Resume/Documents/` any more.
 - Wikilinks written before 2026-10-12 may still read `[[OKR/OKRs]]` / `[[OKR/Ledger]]` — treat as pointing at `Career/OKR/`, fix on touch.
 
 ---
@@ -80,7 +81,7 @@ All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users
 
 Vault-wide conventions (from `AGENTS.md`): six top-level areas only — `Inbox/`, `Career/`, `Business/`, `Knowledge/`, `Content/`, `Life/` — plus `OS/` and `_Archive/`. Filenames `Titlecase - Titlecase` (` - ` separator only), dates `YYYY-MM-DD` last (month-only `YYYY-MM`), acronyms uppercase, no underscores or in-word hyphens. **Never delete a file** — superseded notes move to `_Archive/`. `OS/` is exempt from the naming convention so dated automation files keep their `YYYY-MM-DD-*` shape.
 
-Automation hooks that depend on paths (do not break): `Career/Resume/scripts/build_pdf.py` and `score_ats.py` glob `Career/Resume/Resume - *.md`.
+Automation hooks that depend on paths (do not break): `Career/Resume/scripts/build_pdf.py` and `score_ats.py` glob `Career/Resume/Resume - *.md` — **both are broken since the 2026-10-16 consolidation**, which moved the variants to `Career/Resume/CV/` while the globs still point at the parent, so they match nothing. The one-line fix in each is owed (glob `CV/Resume - *.md`); do not cite these hooks as working until then.
 
 ## Folder layout (create on first run if missing)
 

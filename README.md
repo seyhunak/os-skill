@@ -1,6 +1,6 @@
 # OS — Personal Operating System
 
-![version](https://img.shields.io/badge/version-2.0.0-blue)
+![version](https://img.shields.io/badge/version-2.0.2-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![composio](https://img.shields.io/badge/composio-v3_API-orange)
 ![platform](https://img.shields.io/badge/platform-macOS_%7C_Claude_Code_%7C_OpenCode-lightgrey)
@@ -311,8 +311,8 @@ Then invoke with `OS`, `brief`, `evening`, `status`, `delegate`, or `overwhelmed
 
 ```bash
 ls ~/.claude/skills/os ~/.agents/skills/os 2>/dev/null
-head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.0
-ls ~/.agents/skills/os/references      # briefs.md composio.md decide.md intelligence.md okrs.md onboarding.md vault.md + vault-state mirror
+head -5 ~/.agents/skills/os/SKILL.md   # frontmatter: name: os, version: 2.0.2
+ls ~/.agents/skills/os/references      # briefs.md composio.md decide.md intelligence.md mobile.md okrs.md onboarding.md vault.md + Commands/Ledger/Persona/State mirrors
 ```
 
 ---
@@ -441,6 +441,11 @@ git push origin main
 ---
 
 ## Changelog
+
+### v2.0.2 (2026-10-16)
+- **Vault map corrected against the 2026-10-16 consolidation.** `Career/Resume/` no longer holds loose `Resume - *.md` variants and no longer has `Resumes/` or `Documents/`: variants and rendered CVs live in `Career/Resume/CV/`, with `Template/`, `Recruiters/`, `Supporting Documents/` and `Scripts/` as siblings. `Career/Contacts/` never existed and is gone from the map; `Content/Collect/` now lists Shopping, Travel and Video alongside Auto.
+- **The two resume automation hooks are recorded as broken, not as working.** `build_pdf.py` and `score_ats.py` still glob `Career/Resume/Resume - *.md`, which matches nothing after the move. The vault README and `references/vault.md` both say so and mark the one-line fix as owed, so no future session cites a hook that cannot find its input.
+- **Version drift fixed:** the README badge and install-verification example both claimed 2.0.0 while `SKILL.md` said 2.0.1.
 
 ### v2.0.1 (2026-10-16)
 - **Reorg path fixes.** The mobile inbox is `Content/Collect/Mobile - Inbox.md` — clippings moved a second time, out of `Inbox/Collect/`. Read-first step 6 and the vault maps in `SKILL.md` / `references/vault.md` now say so; the old path is documented as dead, not silently dropped.

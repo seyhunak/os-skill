@@ -1,10 +1,10 @@
 ---
 name: os
-version: 2.0.1
+version: 2.0.2
 description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, delegate, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
 ---
 
-# OS — Personal Operating System (v2.0.1)
+# OS — Personal Operating System (v2.0.2)
 
 > **Fewer things. Better choices. More execution. Clear evidence. Continuous adjustment.**
 
