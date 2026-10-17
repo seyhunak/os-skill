@@ -107,7 +107,7 @@ Replies stay concise (brief first, detail on request). Writes go through the aut
 
 - Retention: `Briefs/`, `Cache/`, `Reviews/` hold **current day only**; previous day moves to `OS/Archives/<subfolder>/` (move, never copy/delete). `State.md`/`Ledger.md` never archive.
 - Filenames outside `OS/`: `Titlecase - Titlecase` with ` - ` separator only, `YYYY-MM-DD` dates appended last, month-only `YYYY-MM`, acronyms uppercase. Never delete a vault file — superseded notes move to `_Archive/`. Rollback for the 2026-10-12 reorg: branch `backup/pre-reorg-2026-10-12`.
-- Ledger (mandatory, append-only): `### YYYY-MM-DD HH:MM` + Done / KR deltas / Decisions / Carryover / At-risk flags. Numbers over adjectives; "no KR movement — reason" beats skipping.
+- Ledger (mandatory, append-only): `### YYYY-MM-DD HH:MM` + Done / KR deltas / Decisions / Carryover / At-risk flags. Numbers over adjectives; "no KR movement — reason" beats skipping. **Scope: personal progress only** (applications, German, recruiter/interview outcomes, OKR health, job-lane decisions, carryover). Technical implementation work (deploys, builds, server restarts, sync scripts, SDK setup, python artifacts, README edits, vault reorgs) is NOT logged here — it lives in git commits. A technical-only session needs no entry.
 - Redaction: meeting links/IDs/passcodes, credentials, tokens never stored in vault. Credentials-free prep files only.
 - Sync: explicit pathspecs only (`git add "OS/..."`, never `-A`), commit `os: <what>` as `Seyhun Akyurek <seyhunakyurek@gmail.com>`, push `main`. Report push failures, keep local state.
 

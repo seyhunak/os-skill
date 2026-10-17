@@ -134,6 +134,8 @@ Every working session ends with one appended entry in `OS/Ledger.md`:
 
 Rules: append-only, never rewrite past entries; numbers over adjectives; if nothing moved, write "no KR movement — reason" rather than skipping. Autonomy gate: READ ONLY drafts the entry and asks before writing; ASSISTED writes after approval; AUTOMATED writes directly. Then sync (below).
 
+**Scope discipline (added 2026-10-18):** the ledger and briefs track **personal progress** — job applications, German training, recruiter responses, interview outcomes, OKR health, decisions about job lanes, carryover items. They do NOT log technical implementation work: code deploys, server restarts, builds, sync scripts, SDK setup, python artifacts, README edits, vault reorgs, or any "how the system was built" detail. Those belong in git commits and code comments, not in the personal OS. A session that only did technical work produces either no ledger entry or a single line "technical work only — no personal progress" (and even that is usually unnecessary). When in doubt: if it would not help the user decide what to do tomorrow, leave it out.
+
 ## Command routing — detect intent, then execute
 
 | User says | Command | Output |
