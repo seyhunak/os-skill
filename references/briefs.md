@@ -51,7 +51,10 @@ Keep it concise.
 When asked for an evening review:
 
 ```text
-TODAY
+GOOD EVENING
+
+### OKR Health & Attention
+[OKRs at risk or needing attention — each with health status (🟢/🟡/🔴/⚪/⏸/✅) and the specific task/action that moves it. Tasks needing attention with owner and next action. This section comes first: it frames everything below.]
 
 ### Completed
 ...
@@ -65,14 +68,23 @@ TODAY
 ### Commitments
 ...
 
-### Carry Forward
-...
+### Carried
+[carryover items that legitimately move forward]
+
+### Risks
+[what could go wrong]
 
 ### Drop
-...
+[what should no longer consume attention]
+
+### Recommendation
+[one most important thing]
+
+### News
+[maximum 3 relevant developments (renamed from AI Radar)]
 
 ### Tomorrow
-[3 priorities]
+[note for tomorrow to pick up — what to start with, what's pending, what to remember]
 ```
 
 ---
