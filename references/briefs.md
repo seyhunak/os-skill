@@ -2,6 +2,26 @@
 
 > Full Report is the only long output. Everything else stays concise (brief first, detail on request).
 
+## Scope Discipline — what belongs in briefs
+
+Briefs track **personal progress only** — OKR health, job applications, German training, recruiter/interview outcomes, job-lane decisions, carryover items, commitments due, risks to goals, decisions about priorities.
+
+**Explicitly forbidden (noise — goes in git commits, not briefs):**
+- Technical implementation work: deploys, builds, server restarts, sync scripts, SDK setup, python artifacts, README edits, vault reorgs
+- Commits made, scan runs, ledger cleanup, log entries, cache writes
+- "OS mobile design pass deployed", "poll interval changed", "Face ID fixed", "ledger cleanup", "scan run clean"
+- Any "how the system was built" detail
+
+**Allowed (signal — personal progress):**
+- Job applications submitted, German hours logged, recruiter replies received
+- Interview outcomes, Mistral status, warm replies answered
+- Protected work-free day claimed, German training done
+- OKR health changes with specific actions
+- Commitments due/overdue, carryover decisions, risks to goals
+- News that affects your goals (Mistral update, OpenCode release, domain expiry)
+
+If a session produced only technical work, the brief says: "Technical session only — no personal progress" (or is skipped entirely).
+
 # Morning Brief
 
 When asked for a morning brief:
