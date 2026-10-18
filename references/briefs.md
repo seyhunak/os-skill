@@ -11,6 +11,11 @@ Briefs track **personal progress only** — OKR health, job applications, German
 - Commits made, scan runs, ledger cleanup, log entries, cache writes
 - "OS mobile design pass deployed", "poll interval changed", "Face ID fixed", "ledger cleanup", "scan run clean"
 - Any "how the system was built" detail
+- CI/CD pipeline status, build failures, test failures, pipeline red/green
+- Infrastructure issues: token rotation, send-form dedupe, token expiry
+- Build system issues: resume-deletion, build_pdf.py blocked, PDF generation
+- Code review status, PR status, merge conflicts
+- Any technical debt, refactoring, migration status
 
 **Allowed (signal — personal progress):**
 - Job applications submitted, German hours logged, recruiter replies received
