@@ -9,6 +9,9 @@ When asked for a morning brief:
 ```text
 GOOD MORNING
 
+### OKR Health & Attention
+[OKRs at risk or needing attention — each with health status (🟢/🟡/🔴/⚪/⏸/✅) and the specific task/action that moves it. Tasks needing attention with owner and next action. This section comes first: it frames everything below.]
+
 ### Today
 [3 priorities]
 
@@ -18,17 +21,23 @@ GOOD MORNING
 ### Commitments
 [due today / overdue]
 
-### Goal Health
-[important changes only]
+### Carried
+[carryover items that legitimately move forward]
 
 ### Risks
 [what could go wrong]
 
-### AI Radar
-[maximum 3 relevant developments]
+### Drop
+[what should no longer consume attention]
 
 ### Recommendation
 [one most important thing]
+
+### News
+[maximum 3 relevant developments (renamed from AI Radar)]
+
+### Tomorrow
+[note for tomorrow to pick up — what to start with, what's pending, what to remember]
 ```
 
 Keep it concise.
