@@ -448,7 +448,7 @@ git push origin main
 - **Version drift fixed:** the README badge and install-verification example both claimed 2.0.0 while `SKILL.md` said 2.0.1.
 
 ### v2.0.1 (2026-10-16)
-- **Reorg path fixes.** The mobile inbox is `Content/Collect/Mobile - Inbox.md` — clippings moved a second time, out of `Inbox/Collect/`. Read-first step 6 and the vault maps in `SKILL.md` / `references/vault.md` now say so; the old path is documented as dead, not silently dropped.
+- **Reorg path fixes.** The mobile inbox is `Inbox/Mobile - Inbox.md` — clippings moved a second time, out of `Inbox/Collect/`. Read-first step 6 and the vault maps in `SKILL.md` / `references/vault.md` now say so; the old path is documented as dead, not silently dropped.
 - **New `references/mobile.md`** — the phone surface: tailnet URL, `~/.os-mobile-token` (mode 600), LaunchAgent `com.seyhun.os-mobile`, the `?theme=auto|light|dark` parameter, the one file the page may write, and the token-redaction rule. Wired into the router table and the `OS/` folder map, which now lists `Mobile/` (page + iOS app).
 - **Why a mobile doc at all:** the phone became a real OS surface — it files log-backs that the next session triages — and none of it was written down outside this machine.
 - **The app↔page contract is recorded too:** setup prefills the tailnet URL (so a fresh install pastes only the token, into the keychain), and the app frames the page with `?embed=1` so the page drops its own brand row — the shell bar already carries the mark, name and masked host. A documented contract is what stops the next session "fixing" the missing header.

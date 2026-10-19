@@ -25,7 +25,7 @@ Path notes after the reorg:
 - Strategic truth moved: `Career/OKR/Career - OKRs.md` + `Career/OKR/OKR - Ledger.md`.
 - People files live in `Life/People/` (not `OS/People/`).
 - Daily signal reports live in `Life/Daily Signal Reports/` (not root `/Daily/`).
-- Clippings moved a second time: `Inbox/Collect/*` → `Content/Collect/*` (2026-10-15). The mobile inbox is `Content/Collect/Mobile - Inbox.md` — there is no `Inbox/Collect/` any more.
+- Clippings moved a second time: `Inbox/Collect/*` → `Content/Collect/*` (2026-10-15). The mobile inbox is `Inbox/Mobile - Inbox.md` — there is no `Inbox/Collect/` any more.
 - The phone surface moved: `OS/mobile/` → `OS/Mobile/` (2026-10-16), and it now also holds `app/`, the iOS client. See `references/mobile.md`.
 - Old roots `/Projects/`, `/Areas/`, `/AI/`, `/Meetings/`, `/People/`, `/Daily/`, `/Reviews/` no longer exist — resolve to `Business/Projects/`, `Career/`, `Knowledge/AI/`, `Career/Interviews/`, `Life/People/`, `Life/Daily Signal Reports/`, `OS/Reviews/` respectively.
 - Resume consolidated 2026-10-16: variants and rendered CVs now live in `Career/Resume/CV/`; `Template/`, `Recruiters/`, `Supporting Documents/`, `Scripts/` are its siblings. There is no `Career/Resume/Resumes/` or `Career/Resume/Documents/` any more.
@@ -104,7 +104,7 @@ OS/
 
 There is **no** `OS/People/` folder. Person files go in `Life/People/` — created on first reference, named `People - <Name>.md` to match the vault convention.
 
-The phone page is the only OS writer outside these agent-driven paths, and it appends to exactly one file: `Content/Collect/Mobile - Inbox.md`. It reads only `OS/Briefs/`, `OS/Ledger.md` and that inbox. Details: `references/mobile.md`.
+The phone page is the only OS writer outside these agent-driven paths, and it appends to exactly one file: `Inbox/Mobile - Inbox.md`. It reads only `OS/Briefs/`, `OS/Ledger.md` and that inbox. Details: `references/mobile.md`.
 
 ## Retention policy — current day only, archive on the fly
 

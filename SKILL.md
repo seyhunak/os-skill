@@ -32,7 +32,7 @@ Details live in `references/` — load only what the current command needs:
 3. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
 4. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
 5. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
-6. `Content/Collect/Mobile - Inbox.md` — triage any entry without a `✅ triaged` marker: log-backs → ledger/tracker (MEDIUM confidence, user-reported), questions → answer in this session, then append `> ✅ triaged YYYY-MM-DD HH:MM → <where it went>` under each processed entry. Missing/empty file = nothing to do, never an error.
+6. `Inbox/Mobile - Inbox.md` — triage any entry without a `✅ triaged` marker: log-backs → ledger/tracker (MEDIUM confidence, user-reported), questions → answer in this session, then append `> ✅ triaged YYYY-MM-DD HH:MM → <where it went>` under each processed entry. Missing/empty file = nothing to do, never an error.
 
 Do not assume a connector exists. Never fabricate reads. Never claim data not retrieved.
 Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` only.

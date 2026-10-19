@@ -31,7 +31,7 @@ curl -s -o /dev/null -w '%{http_code}\n' "http://127.0.0.1:8765/health" \
 
 ## What it may write
 
-One thing only: it appends entries to `Content/Collect/Mobile - Inbox.md`. No sends, no
+One thing only: it appends entries to `Inbox/Mobile - Inbox.md`. No sends, no
 pulls, no other vault writes, no reads beyond the brief, the OKRs, the ledger and that inbox.
 Entries arrive untriaged — triage them at read-first step 6.
 
