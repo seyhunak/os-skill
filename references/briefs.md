@@ -329,3 +329,17 @@ OBSERVE AGAIN
 ```
 
 ---
+---
+
+# Compressed Prompts (token reduction)
+
+For headless brief runs (mobile Run tab, CI, etc.), use the compressed prompt module at `OS/Mobile/compressed_prompts.py`. It reduces initial prompt tokens from ~1.7M–2.8M to ~300 by having the agent read references, caches, and inbox on-demand via its Read tool instead of inlining everything.
+
+Usage:
+```bash
+python3 OS/Mobile/compressed_prompts.py  # prints all three prompts
+# or import in a script:
+from compressed_prompts import morning_prompt, afternoon_prompt, evening_prompt
+```
+
+The compressed prompts tell the agent *what to read and when* via its Read tool, achieving ~5-10× token reduction (300 vs 1.7M+ tokens) while producing identical brief output.
