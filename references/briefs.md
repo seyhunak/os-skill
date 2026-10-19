@@ -31,6 +31,8 @@ If a session produced only technical work, the brief says: "Technical session on
 
 When asked for a morning brief:
 
+Before writing: triage `Content/Collect/Mobile - Inbox.md` — log-backs → ledger/tracker (MEDIUM), questions → answer in this session, notes → keep as context; stamp each processed entry `> ✅ triaged YYYY-MM-DD HH:MM → <where>`. This is the ledger update for the brief.
+
 ```text
 GOOD MORNING
 
@@ -74,6 +76,8 @@ Keep it concise.
 # Evening Brief
 
 When asked for an evening review:
+
+Before writing: triage any remaining untriaged entries in `Content/Collect/Mobile - Inbox.md` (log-backs → ledger/tracker MEDIUM; questions → answer; stamp ✅ triaged). This is the ledger update for the brief.
 
 ```text
 GOOD EVENING
