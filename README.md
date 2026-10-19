@@ -23,6 +23,7 @@ An agent skill that turns a coding assistant (Claude Code, Codex, OpenCode, or a
 - [Why OS exists](#why-os-exists)
 - [Persona: who you are becoming](#persona-who-you-are-becoming)
 - [How it works](#how-it-works)
+- [Security, performance, LLM cost & os-mobile](#security-performance-llm-cost--os-mobile)
 - [Commands](#commands)
 - [Delegate without micromanaging](#delegate-without-micromanaging)
 - [Weekly horizon check](#weekly-horizon-check)
@@ -118,7 +119,50 @@ Every decision — brief, scan, review, or a genuine either-or — runs one fram
 
 ---
 
-## Commands
+## Security, performance, LLM cost & os-mobile
+
+### os-mobile (phone companion)
+
+A tailnet-only web page (`OS/Mobile/server.py`, binds `127.0.0.1:8765`, exposed via `tailscale serve`) plus an Expo/React Native iOS companion app. It reads the brief, ledger, inbox, and browses the whole vault offline; the only write it performs is appending timestamped entries to `Inbox/Mobile - Inbox.md` via `POST /log`.
+
+- **Security:** token auth via `hmac.compare_digest` (constant-time); token file forced to `0600`; `vault_path()` enforces `relative_to(ROOT)` (no traversal); `/raw` capped at 50 MB; headers `nosniff` + `no-referrer` + `no-store`. Token travels in the URL query (known leak risk, deferred). App stores the token in SecureStore (iOS keychain); Face ID/Touch ID gate after 60s background; `forget()` wipes keychain, PageCache, and WebView storage. Web target falls back to `localStorage` (weaker — desk convenience only).
+- **Performance:** `ThreadingHTTPServer` + gzip; offline manifest cached 30s; `_VIEW_CACHE` is an LRU `OrderedDict` capped at 500; search caps reads at 300 KB / 8,000 files. Client mirrors the whole vault into IndexedDB (offline pack), syncs every 2h by default (configurable via `os.sync.interval`) with a `since` version check; removed the old 10-min full WebView reload. `AbortController` timeouts: 5s probe, 8s fetch.
+- **LLM cost:** **$0.** os-mobile is a viewer/cache — no model calls. Bandwidth is the real cost (full-vault syncs on mobile data).
+
+### Security (OS core)
+
+- Vault is a private git repo; secrets/OAuth keys live only in `~/.zshrc`/env, never in chat or vault. `.gitignore` excludes agent config dirs, `node_modules`, `.DS_Store`, workspace state.
+- os-mobile token redaction: meeting links/IDs/passcodes never stored; credentials-free prep files only.
+- Ledger/briefs track **personal progress only** — technical work lives in git commits, never in briefs (no "how the system was built" detail).
+
+### Performance (OS core)
+
+- Daily pull budget: at most one live pull per toolkit per day; everything else reads `OS/Cache/`. Evening review never pulls.
+- Daemon (`os-summary.sh`, launchd every 3h) is cache-only — zero pulls, zero writes, quiet hours 23:00–07:00.
+- Compressed prompts (`OS/Mobile/compressed_prompts.py`) cut input tokens 5–10× by reading references/caches/inbox on demand.
+
+### LLM / token cost
+
+| Operation | Turns | Cost |
+|---|---|---|
+| Morning brief (live, 6 pulls) | 3–5 | $0.30–$0.50 |
+| Evening brief (cache-only) | 1 | $0.10 |
+| Full report | 5–8 | $0.50–$0.80 |
+| **Monthly (daily use)** | | **~$12–$18** |
+
+Agent turns billed at $0.10/turn (agent-engine). Composio pulls are quota-based (not per-call). Ledger logs `Turns:` per entry for visibility.
+
+### Use cases
+
+- **Daily:** morning/evening briefs, overwhelm protocol, mobile capture → auto-triaged ledger.
+- **Job search (O1):** application tracker (evidenced vs. claimed, conversion), duplicate detection, warm-thread tracking, interview prep, posting scans.
+- **Goals & discipline:** OKR health (🟢/🟡/🔴/⚪/⏸/✅), German 3h/day + training, protected work-free day, consulting revenue ($0-day counter, invoices, domain expiry).
+- **Operations:** nudge/waiting-on decisions, meeting prep, time-blocking, delegation with verification, stale-item revival, people files, cost/spend vs. cap.
+- **Knowledge/vault:** full vault browse on phone (offline), search across names + contents, decision documents via forced-elimination count.
+- **Infrastructure:** os-mobile tailnet access, offline vault mirror, new-brief banner, Face ID gate, appearance control, pull-to-refresh.
+
+---
+
 
 Invoke the skill (`OS`), then say any of these. Replies stay concise (brief first, detail on request) unless the command is the full report.
 
