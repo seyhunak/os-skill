@@ -1,0 +1,24 @@
+# OS Ledger
+
+*Append-only personal progress log. Scope: applications, German, recruiter/interview outcomes, OKR health, job-lane decisions, carryover. Technical work lives in git commits.*
+
+---
+
+### 2026-10-27 17:35
+- **Done:** OS vault initialized; evening brief template created; git workflow ready
+- **Job Applications:** Planning LiteLLM application — investigating open role, management team, company direction
+- **Halian:** Team response pending
+- **Recruiters:** 2 recruiters outreach — both requesting calls (pending scheduling)
+- **KR Deltas:** None (OKRs not yet imported)
+- **Decisions:** Vault location confirmed; git sync conventions adopted; LiteLLM application prioritized for investigation
+- **Carryover:** Onboarding → Composio connections → OKR import → first live brief; Schedule recruiter calls; Complete LiteLLM research
+- **At-risk:** Recruiter call scheduling — both waiting on availability
+
+---
+
+### 2026-10-27 17:28
+- **Done:** OS vault initialized; evening brief template created; git workflow ready
+- **KR Deltas:** None (OKRs not yet imported)
+- **Decisions:** Vault location confirmed; git sync conventions adopted
+- **Carryover:** Onboarding → Composio connections → OKR import → first live brief
+- **At-risk:** None identified
