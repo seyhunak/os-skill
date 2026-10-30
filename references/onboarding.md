@@ -115,7 +115,7 @@ First create a read-only understanding of the user's current state.
 
 The user's existing OKR document is the strategic source of truth.
 
-If `Career/OKR/Career - OKRs.md` exists, parse it (post-2026-10-12 reorg path).
+If `OKR/OKRs.md` exists, parse it (post-2026-10-12 reorg path).
 
 Example:
 

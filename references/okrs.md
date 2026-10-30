@@ -1,8 +1,8 @@
-# Generate OKRs — goals → KRs → Career - OKRs.md
+# Generate OKRs — goals → KRs → OKR/OKRs.md
 
 Command triggers: `okrs`, `generate okrs`, `new okrs`, `create okrs`, `update okrs`.
 
-Writes through the autonomy gate: READ ONLY drafts + asks before writing; ASSISTED writes after approval; AUTOMATED writes directly. Never overwrite `Career/OKR/Career - OKRs.md` silently.
+Writes through the autonomy gate: READ ONLY drafts + asks before writing; ASSISTED writes after approval; AUTOMATED writes directly. Never overwrite `OKR/OKRs.md` silently.
 
 ## Step 1 — Ask (one round, progressive)
 
@@ -34,17 +34,17 @@ Shape (match existing vault style):
 
 Rules: verb + measurable target + year per KR; max 6 KRs per objective; every KR needs a year; unknown baselines written as `unknown`.
 
-Present the full draft in chat and ask: "Write this to `Career/OKR/Career - OKRs.md`?"
+Present the full draft in chat and ask: "Write this to `OKR/OKRs.md`?"
 
 ## Step 3 — Write + align (on approval only)
 
-1. **Backup** existing file first (if any): copy `Career/OKR/Career - OKRs.md` → `Career/OKR/Career - OKRs.md.bak-YYYY-MM-DD` (move, never delete).
-2. **Write** the approved `Career/OKR/Career - OKRs.md`.
+1. **Backup** existing file first (if any): copy `OKR/OKRs.md` → `OKR/OKRs.md.bak-YYYY-MM-DD` (move, never delete).
+2. **Write** the approved `OKR/OKRs.md`.
 3. **Align OS state**: rebuild `OS/State.md` objectives table from the new file; per-KR baseline (value / target / deadline / unknowns); reset goal-health to ⚪ NOT STARTED unless evidence exists.
 4. **Ledger**: append `OS/Ledger.md` entry (Done: OKRs generated; KR deltas: baselines set; Decisions: what was chosen; At-risk: none yet).
-5. **Sync** vault (explicit pathspecs: `Career/OKR/Career - OKRs.md`, backup, `OS/State.md`, `OS/Ledger.md`), commit `os: generate OKRs (<n> objectives)`, push `main`.
+5. **Sync** vault (explicit pathspecs: `OKR/OKRs.md`, backup, `OS/State.md`, `OS/Ledger.md`), commit `os: generate OKRs (<n> objectives)`, push `main`.
 
-If `Career/OKR/Career - OKRs.md` already exists and the user only wants to add/adjust: draft the delta (new objectives or KR edits), confirm scope (append vs replace) before writing, then follow steps 1–5.
+If `OKR/OKRs.md` already exists and the user only wants to add/adjust: draft the delta (new objectives or KR edits), confirm scope (append vs replace) before writing, then follow steps 1–5.
 
 ## Step 4 — Confirm
 

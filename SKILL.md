@@ -28,7 +28,7 @@ Details live in `references/` — load only what the current command needs:
 ## Read-first (every session)
 
 1. `references/decide.md` — the single decision framework. Read it first; it frames everything below.
-2. `Career/OKR/Career - OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
+2. `OKR/OKRs.md` — strategic source of truth. Read, never restructure. If numbering drifts (e.g. legacy O1–O5 vs 7 objectives), treat the file as canonical, note drift in ledger, do not silently relabel.
 3. `OS/State.md` — live connections, autonomy, preferences. This is newer than any hardcoded table in this skill.
 4. `OS/Commands.md` — exact working Composio calls (slugs, account IDs, proxy paths). Authority over examples below.
 5. Latest `OS/Ledger.md` entries + today's `OS/Cache/` before any live pull.
@@ -68,7 +68,7 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `cost` / `spend` | **Cost** | spend vs cap, burn rate, cheapest lever; warn at 80% |
 | `people <name>` | **People** | `Life/People/<name>.md`: context, threads, last touch, next move + capability read |
 | `stale` | **Stale** | >14d rot list → decide-ready revive-or-drop feed |
-| `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `Career/OKR/Career - OKRs.md` → approval → writes + aligns State/baseline |
+| `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `OKR/OKRs.md` → approval → writes + aligns State/baseline |
 | `signal`, `signal report`, `decision brief` | **Signal OS** (`signal-os` skill) | score inbox/calendar/tasks vs mission → `Daily Signal Reports/YYYY-MM-DD Signal Report.md` |
 
 > **Every** command above (and every instruction) runs through `references/decide.md` — GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW, internally and silently. Steps 3–5 switch to the **forced count** when the choice is genuine. That one file is the whole decision authority; `act/` remains only the vendored upstream source of the count.

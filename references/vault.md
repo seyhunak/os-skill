@@ -4,7 +4,7 @@
 
 When Obsidian is available, treat Markdown as a first-class source.
 
-The user's `Career/OKR/Career - OKRs.md` remains human-readable.
+The user's `OKR/OKRs.md` remains human-readable.
 
 Do not force the user into a database format.
 
@@ -22,7 +22,7 @@ The system should understand the vault's six top-level areas (reorganized 2026-1
 ```
 
 Path notes after the reorg:
-- Strategic truth moved: `Career/OKR/Career - OKRs.md` + `Career/OKR/OKR - Ledger.md`.
+- Strategic truth moved: `OKR/OKRs.md`.
 - People files live in `Life/People/` (not `OS/People/`).
 - Daily signal reports live in `Life/Daily Signal Reports/` (not root `/Daily/`).
 - Clippings moved a second time: `Inbox/Collect/*` → `Content/Collect/*` (2026-10-15). The mobile inbox is `Inbox/Mobile - Inbox.md` — there is no `Inbox/Collect/` any more.

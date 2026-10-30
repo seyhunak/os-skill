@@ -5,7 +5,7 @@ wraps that page in a shell.
 
 | Path | What it is |
 |---|---|
-| `OS/Mobile/server.py` | The page: Brief · OKR · Ledger · Inbox · Send. Reads `OS/Briefs/`, `Career/OKR/Career - OKRs.md` (alignment source), `OS/Ledger.md`, the mobile inbox. |
+| `OS/Mobile/server.py` | The page: Brief · OKR · Ledger · Inbox · Send. Reads `OS/Briefs/`, `OKR/OKRs.md` (alignment source), `OS/Ledger.md`, the mobile inbox. |
 | `OS/Mobile/assets/` | The OS mark. `os-icon.svg` / `os-mark.svg` are source; the PNGs are rasterized from them. |
 | `OS/Mobile/app/` | Expo client (SDK 57) wrapping the page. Tracked by the vault repo. |
 
