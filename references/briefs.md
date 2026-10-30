@@ -33,41 +33,32 @@ When asked for a morning brief:
 
 Before writing: triage `Inbox/Mobile - Inbox.md` — log-backs → ledger/tracker (MEDIUM), questions → answer in this session, notes → keep as context; stamp each processed entry `> ✅ triaged YYYY-MM-DD HH:MM → <where>`. This is the ledger update for the brief.
 
+Scoring (Signal OS, applied to every inbox/calendar/task item before output):
+- Mission alignment 30% · Business impact 25% · Urgency 20% · Strategic leverage 15% · Context switching cost −10%
+- 80–100 🔥 Critical Signal · 60–79 ⚡ Supporting Signal · 40–59 Neutral · 20–39 🗑 Noise Candidate · 0–19 🗑 Pure Noise
+- Noise candidates and pure noise are eliminated from the brief — not listed, not counted.
+
 ```text
 GOOD MORNING
 
-### OKR Health & Attention
-[OKRs at risk or needing attention — each with health status (🟢/🟡/🔴/⚪/⏸/✅) and the specific task/action that moves it. Tasks needing attention with owner and next action. This section comes first: it frames everything below.]
+### 1. Signals / Eliminated
+Critical signals first (🔥 score ≥80), then supporting (⚡ 60–79). Each: [Source] [Subject] → [Action] | Score: [N].
+Eliminated: Neutral and below (<60) — excluded from signals, listed for audit. Each: [Item] → score | reason eliminated.
 
-### Today
-[3 priorities]
+### 2. Today Completed / Missed
+Completed: [signal outcomes closed today]. Missed: [critical signals not addressed — carry or drop decision].
 
-### Calendar
-[important meetings / constraints]
+### 3. OKR Progress / Completion Rate
+[O1]…[O7] — one line each: status (🟢/🟡/🔴/⚪/⏸/✅) + completion ratio vs target + single next action. Sorted by priority. No orphans; everything KR-tagged.
 
-### Commitments
-[due today / overdue]
+### 4. Scanned Sources (Composio)
+Gmail: [result — count/commitments] · Calendar: [result — events/conflicts] · Radar: [result — AI items noted]. One line per source.
 
-### Carried
-[carryover items that legitimately move forward]
-
-### Risks
-[what could go wrong]
-
-### Drop
-[what should no longer consume attention]
-
-### Recommendation
-[one most important thing]
-
-### News
-[maximum 3 relevant developments (renamed from AI Radar)]
-
-### Tomorrow
-[note for tomorrow to pick up — what to start with, what's pending, what to remember]
+### 5. Note for Next Brief
+[note for next brief — what to start with]
 ```
 
-Keep it concise.
+Keep it concise — summary only. If nothing scores ≥60, section 1 signals says "No signals today." Eliminated items are listed for audit but not counted as priorities.
 
 ---
 
@@ -79,42 +70,28 @@ When asked for an evening review:
 
 Before writing: triage any remaining untriaged entries in `Inbox/Mobile - Inbox.md` (log-backs → ledger/tracker MEDIUM; questions → answer; stamp ✅ triaged). This is the ledger update for the brief.
 
+Scoring (Signal OS): Mission alignment 30% · Business impact 25% · Urgency 20% · Strategic leverage 15% · Context switching cost −10%. 80–100 🔥 Critical · 60–79 ⚡ Supporting · below eliminated.
+
 ```text
 GOOD EVENING
 
-### OKR Health & Attention
-[OKRs at risk or needing attention — each with health status (🟢/🟡/🔴/⚪/⏸/✅) and the specific task/action that moves it. Tasks needing attention with owner and next action. This section comes first: it frames everything below.]
+### OKR Progress (short)
+[O1]…[O7] — one line each: status + KR delta + carried action. Sorted by priority.
+
+### Signals Only (sorted by priority)
+Critical signals first (🔥 score ≥80), then supporting (⚡ 60–79). Each: [Source] [Subject] → [Action / outcome] | Score: [N]. Neutral and below eliminated.
 
 ### Completed
-...
+[signal outcomes that closed today]
 
 ### Missed
-...
-
-### Goal Progress
-...
-
-### Commitments
-...
-
-### Carried
-[carryover items that legitimately move forward]
-
-### Risks
-[what could go wrong]
-
-### Drop
-[what should no longer consume attention]
-
-### Recommendation
-[one most important thing]
-
-### News
-[maximum 3 relevant developments (renamed from AI Radar)]
+[critical signals not addressed — carry or drop decision]
 
 ### Tomorrow
-[note for tomorrow to pick up — what to start with, what's pending, what to remember]
+[top signal to start with]
 ```
+
+Keep it concise — summary only. Eliminated noise never appears.
 
 ---
 

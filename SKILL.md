@@ -51,7 +51,7 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 
 | User says | Command | Output |
 |---|---|---|
-| `brief`, `morning`, `today`, `what should I do today` | **Morning brief** (`references/briefs.md`) | 3 priorities + calendar + commitments + goal-health deltas + risks + radar ≤3 + 1 recommendation → `OS/Briefs/YYYY-MM-DD-morning.md` |
+| `brief`, `morning`, `today`, `what should I do today` | **Morning brief** (`references/briefs.md`) | 1) Signals/Eliminated + 2) Today Completed/Missed + 3) OKR progress/completion rate + 4) Scanned Sources (Gmail/Calendar/radar via Composio) + 5) Note for next brief → `OS/Briefs/YYYY-MM-DD-morning.md` |
 | `evening`, `wrap up`, `end of day` | **Evening brief** | completed/missed/why/learned/carryover/drop/tomorrow's 3 → `OS/Briefs/YYYY-MM-DD-evening.md` + ledger |
 | `overwhelmed`, `too much to do`, `don't know where to start` | **Overwhelm protocol** | 3 highest-leverage actions + wait + drop. Reply only. |
 | `week ahead`, `weekly plan/review` | **Weekly** | focus + outcomes + commitments + at-risk + stop/defer + horizon check → `OS/Reviews/YYYY-Wxx.md` |
@@ -69,6 +69,7 @@ Never paste secrets in chat — OAuth/API keys go through `app.composio.dev` onl
 | `people <name>` | **People** | `Life/People/<name>.md`: context, threads, last touch, next move + capability read |
 | `stale` | **Stale** | >14d rot list → decide-ready revive-or-drop feed |
 | `okrs`, `generate okrs`, `new okrs` | **Generate OKRs** (`references/okrs.md`) | asks goals → KRs → target years → drafts `Career/OKR/Career - OKRs.md` → approval → writes + aligns State/baseline |
+| `signal`, `signal report`, `decision brief` | **Signal OS** (`signal-os` skill) | score inbox/calendar/tasks vs mission → `Daily Signal Reports/YYYY-MM-DD Signal Report.md` |
 
 > **Every** command above (and every instruction) runs through `references/decide.md` — GOAL → CONSTRAINTS → OPTIONS → RISKS → DECIDE → ACT → REVIEW, internally and silently. Steps 3–5 switch to the **forced count** when the choice is genuine. That one file is the whole decision authority; `act/` remains only the vendored upstream source of the count.
 
