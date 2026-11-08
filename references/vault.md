@@ -11,12 +11,13 @@ Do not force the user into a database format.
 The system should understand the vault's six top-level areas (reorganized 2026-10-12 — do not create new top-level folders):
 
 ```text
-/Inbox/       unsorted intake (Inbox - Index.md)
+/Inbox/       unsorted intake (Inbox - Index.md, Mobile - Inbox.md)
 /Career/      Jobs/, Interviews/, Resume/ (CV/, Template/, Recruiters/, Supporting Documents/, Scripts/), Guides/, OKR/
 /Business/    Projects/, Products/, Crafted Company/, Seyhun Akyurek/, 48h/, Outreach/, Services/
 /Knowledge/   AI/, Research/, Wiki/, Prompts/, Skills/, Mnemosyne/, Learning/
-/Content/     Blog/, Deutsch/, Collect/ (clippings: Mobile - Inbox.md, Auto/, Shopping/, Travel/, Video/)
+/Content/     Blog/, Deutsch/, Collect/ (clippings: Auto/, Shopping/, Travel/, Video/)
 /Life/        People/, Tasks/, Finance/, Playbooks/, Daily Signal Reports/, UAE/, Vacation/, Kanban/
+/OKR/         OKRs.md (strategic source of truth, read-only)
 /_Archive/    retired notes — never delete, move here
 /OS/          automation layer (exempt from naming conventions — see below)
 ```
@@ -77,9 +78,9 @@ Do not overwrite strategic thinking without permission.
 
 # OS Folder, Ledger, Commands & Sync
 
-All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek` (git `seyhunak/obsidian-vault`, branch `main`; reorg rollback branch `backup/pre-reorg-2026-10-12`). `Career/OKR/` (`Career - OKRs.md` strategy, `OKR - Ledger.md` execution tracker) remains the strategic source of truth — OS reads it, never restructures it. `OS/` is the operating layer: what OS observed, decided, and did.
+All OS persistent state lives in the vault's `OS/` folder. Vault root is `/Users/seyhunakyurek/Documents/Obsidian/Seyhun Akyurek` (git `seyhunak/obsidian-vault`, branch `main`; reorg rollback branch `backup/pre-reorg-2026-10-12`). `OKR/OKRs.md` is the strategic source of truth — OS reads it, never restructures it. `Career/OKR/` holds `Career - OKRs.md` and `OKR - Ledger.md` (execution tracker). `OS/` is the operating layer: what OS observed, decided, and did.
 
-Vault-wide conventions (from `AGENTS.md`): six top-level areas only — `Inbox/`, `Career/`, `Business/`, `Knowledge/`, `Content/`, `Life/` — plus `OS/` and `_Archive/`. Filenames `Titlecase - Titlecase` (` - ` separator only), dates `YYYY-MM-DD` last (month-only `YYYY-MM`), acronyms uppercase, no underscores or in-word hyphens. **Never delete a file** — superseded notes move to `_Archive/`. `OS/` is exempt from the naming convention so dated automation files keep their `YYYY-MM-DD-*` shape.
+Vault-wide conventions (from `AGENTS.md`): six top-level areas only — `Inbox/`, `Career/`, `Business/`, `Knowledge/`, `Content/`, `Life/` — plus `OKR/`, `OS/` and `_Archive/`. Filenames `Titlecase - Titlecase` (` - ` separator only), dates `YYYY-MM-DD` last (month-only `YYYY-MM`), acronyms uppercase, no underscores or in-word hyphens. **Never delete a file** — superseded notes move to `_Archive/`. `OS/` is exempt from the naming convention so dated automation files keep their `YYYY-MM-DD-*` shape.
 
 Automation hooks that depend on paths (do not break): `Career/Resume/scripts/build_pdf.py` and `score_ats.py` glob `Career/Resume/Resume - *.md` — **both are broken since the 2026-10-16 consolidation**, which moved the variants to `Career/Resume/CV/` while the globs still point at the parent, so they match nothing. The one-line fix in each is owed (glob `CV/Resume - *.md`); do not cite these hooks as working until then.
 

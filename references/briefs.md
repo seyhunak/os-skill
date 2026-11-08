@@ -52,7 +52,18 @@ Completed: [signal outcomes closed today]. Missed: [critical signals not address
 [O1]…[O7] — one line each: status (🟢/🟡/🔴/⚪/⏸/✅) + completion ratio vs target + single next action. Sorted by priority. No orphans; everything KR-tagged.
 
 ### 4. Scanned Sources (Composio)
-Gmail: [result — count/commitments] · Calendar: [result — events/conflicts] · Radar: [result — AI items noted]. One line per source.
+
+**Gmail:** `[unread count]` unread → `[commitments]` commitments | `budget: as is`
+**Calendar:** `[event count]` events → `[conflicts]` conflicts, `[free blocks]` free blocks | `budget: as is`
+**HackerNews:** `[radar items]` AI-filtered items for radar | `budget: 0` (no cost)
+
+*Budget note: "as is" means current available data from connected Composio sources. Evening review never spends budget (uses cache + ledger).*
+
+| Source | Items | Budget |
+|---|---|---|
+| Gmail | Unread → commitments | as is |
+| Calendar | Events/conflicts/free blocks | as is |
+| HackerNews | AI-filtered radar items | 0 |
 
 ### 5. Note for Next Brief
 [note for next brief — what to start with]

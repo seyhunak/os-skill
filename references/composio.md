@@ -147,6 +147,17 @@ Slugs below are typical — always confirm by listing available tools via `c.too
 
 ## Daily pull budget — once per service per day
 
+| Toolkit | Budget Status | Notes |
+|---|---|---|
+| Gmail | `as is` — 3 ACTIVE accounts | Morning pull only, evening uses cache |
+| Google Calendar | `as is` — 2 ACTIVE accounts | Morning pull only, evening uses cache |
+| HackerNews | `0` budget — NO_AUTH | Always free, AI-filtered radar |
+| Zoho Invoice | `as is` — 2 ACTIVE accounts | Invoices by status |
+| GitHub | `as is` — authenticated | Proxy reads verified |
+| ... (other toolkits) | `as is` | See State.md for current status |
+
+*Budget concept: "as is" means current available data from connected Composio sources. Each toolkit has one pull per day. Morning brief triggers the day's pulls; evening review never pulls (uses cache + ledger).*
+
 External services rate-limit. OS pulls each toolkit **at most once per calendar day**, caches the result in the vault, and reasons from cache for the rest of the day.
 
 * **Pull once**: first need of the day triggers one live fetch per toolkit (narrow queries, small limits — e.g. 10 messages, 7-day calendar window).

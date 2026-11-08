@@ -1,7 +1,7 @@
 ---
 name: os
 version: 2.0.2
-description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, delegate, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
+description: "OS — Personal Operating System. Reads OKRs, Gmail, Calendar, GitHub, Zoho, Slack, Supabase, Asana, HubSpot, Todoist, Linear, Search Console, HN, Exa via Composio to prioritize, plan, track and review. Use when user invokes OS, morning/evening brief, daily plan, weekly review, delegate, what should I do today, overwhelm, scan <toolkit>, report/status, decide/act on this, nudge, prep, generate okrs, or Composio connection setup. Generated briefs are stored in vault (`OS/Briefs/`) and formatted for mobile readability (lists, bullets, tables). Budget tracked 'as is' — reflects current Composio-connected data (Gmail, Calendar, HackerNews). Not for pure software-engineering tasks — OS tracks outcome, dev skills own implementation."
 ---
 
 # OS — Personal Operating System (v2.0.2)
@@ -91,13 +91,14 @@ Replies stay concise (brief first, detail on request). Writes go through the aut
 ## Vault in 60 seconds (full doc: `references/vault.md`)
 
 ```
-<vault>/   reorganized 2026-10-12 — six top-level areas, never add a seventh
-├── Inbox/     unsorted intake (Inbox - Index.md)
+<vault>/   reorganized 2026-10-12 — six content areas plus OKR/, OS/, _Archive/ — add no new top-level folders
+├── OKR/       OKRs.md (strategic source of truth, read-only)
+├── Inbox/     unsorted intake (Inbox - Index.md · Mobile - Inbox.md)
 ├── Career/    Jobs/ · Interviews/ · Resume/ · OKR/
-│              └── OKR/  Career - OKRs.md (strategy, read-only) · OKR - Ledger.md
+│              └── OKR/  Career - OKRs.md · OKR - Ledger.md
 ├── Business/  Projects/ · Products/ · Seyhun Akyurek/ · 48h/ · Outreach/ · Services/
 ├── Knowledge/ AI/ · Research/ · Wiki/ · Prompts/ · Skills/ · Learning/
-├── Content/   Blog/ · Deutsch/ · Collect/ (clippings: Mobile - Inbox.md, Auto/)
+├── Content/   Blog/ · Deutsch/ · Collect/ (clippings: Auto/, Shopping/, Travel/, Video/)
 ├── Life/      People/ · Tasks/ · Finance/ · Playbooks/ · Daily Signal Reports/ · UAE/
 ├── _Archive/  retired notes — never delete, move here
 └── OS/        State.md · Ledger.md · Commands.md · Persona.md · Briefs/ (today)
